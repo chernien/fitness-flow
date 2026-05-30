@@ -1,0 +1,53 @@
+<div class="dashboard-page">
+  <section class="hero-card" *ngIf="!loading && user">
+    <div>
+      <span class="hero-kicker">Vue d'ensemble</span>
+      <h1>Bonjour {{ user.firstName }}, vos données d'entraînement sont synchronisées.</h1>
+      <p>Tous les modules sont connectés au backend : authentification, profil, activités, objectifs, nutrition, récupération, communauté, notifications et rapports.</p>
+    </div>
+    <div class="hero-metrics">
+      <div>
+        <small>Activités</small>
+        <strong>{{ activitiesCount }}</strong>
+      </div>
+      <div>
+        <small>Objectifs</small>
+        <strong>{{ goalsCount }}</strong>
+      </div>
+    </div>
+  </section>
+
+  <div *ngIf="loading" class="spinner">Chargement...</div>
+
+  <section class="stats-grid" *ngIf="!loading">
+      <div class="stat-card">
+        <h3>Total Activités</h3>
+        <p class="stat-number">{{ activitiesCount }}</p>
+        <a routerLink="/activities">Voir les activités →</a>
+      </div>
+
+      <div class="stat-card">
+        <h3>Objectifs actifs</h3>
+        <p class="stat-number">{{ goalsCount }}</p>
+        <a routerLink="/goals">Voir les objectifs →</a>
+      </div>
+
+      <div class="stat-card">
+        <h3>Actions rapides</h3>
+        <div class="quick-actions">
+          <a routerLink="/activities">Enregistrer une activité</a>
+          <a routerLink="/nutrition">Enregistrer un repas</a>
+          <a routerLink="/challenges">Rejoindre un défi</a>
+        </div>
+      </div>
+
+      <div class="stat-card">
+        <h3>Modules</h3>
+        <div class="modules">
+          <a routerLink="/programs">Programmes d'entraînement</a>
+          <a routerLink="/recovery">Récupération & Blessures</a>
+          <a routerLink="/reports">Rapports & Analyses</a>
+        </div>
+      </div>
+  </section>
+</div>

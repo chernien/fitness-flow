@@ -1,0 +1,16 @@
+package com.fitness.fitness_app.repository;
+
+import com.fitness.fitness_app.entity.ChallengeParticipant;
+import org.springframework.data.jpa.repository.JpaRepository;
+import org.springframework.stereotype.Repository;
+
+import java.util.List;
+import java.util.Optional;
+
+@Repository
+public interface ChallengeParticipantRepository extends JpaRepository<ChallengeParticipant, Long> {
+    List<ChallengeParticipant> findByChallengeIdOrderByScoreDesc(Long challengeId);
+    List<ChallengeParticipant> findByUserId(Long userId);
+    Optional<ChallengeParticipant> findByChallengeIdAndUserId(Long challengeId, Long userId);
+    boolean existsByChallengeIdAndUserId(Long challengeId, Long userId);
+}

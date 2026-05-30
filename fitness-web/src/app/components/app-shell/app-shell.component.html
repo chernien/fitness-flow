@@ -1,0 +1,48 @@
+<div class="shell">
+  <aside class="shell-sidebar">
+    <a routerLink="/dashboard" class="brand">
+      <span class="brand-mark">
+        <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+          <path d="M13 2L3 14h7l-1 8 10-12h-7l1-8z"/>
+        </svg>
+      </span>
+      <div class="brand-text">
+        <strong>Fitness Flow</strong>
+        <small>Coach connecté</small>
+      </div>
+    </a>
+
+    <nav class="shell-nav" aria-label="Navigation principale">
+      <a
+        *ngFor="let item of navItems"
+        [routerLink]="item.route"
+        routerLinkActive="active"
+        class="shell-link">
+        <svg class="shell-icon" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+          <path [attr.d]="item.icon"/>
+        </svg>
+        <span>{{ item.label }}</span>
+      </a>
+    </nav>
+
+    <div class="shell-footer" *ngIf="user$ | async as user">
+      <div class="shell-user">
+        <div class="shell-avatar">{{ user.firstName[0] }}{{ user.lastName[0] }}</div>
+        <div class="shell-user-info">
+          <strong>{{ user.firstName }} {{ user.lastName }}</strong>
+          <small>{{ user.email }}</small>
+        </div>
+      </div>
+      <button routerLink="/login" (click)="logout()" class="shell-logout">
+        <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+          <path d="M9 21H5a2 2 0 01-2-2V5a2 2 0 012-2h4M16 17l5-5-5-5M21 12H9"/>
+        </svg>
+        Déconnexion
+      </button>
+    </div>
+  </aside>
+
+  <main class="shell-main">
+    <router-outlet />
+  </main>
+</div>

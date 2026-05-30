@@ -1,0 +1,175 @@
+/* Styles spécifiques aux rapports — le reste hérite du design system global */
+
+.actions {
+  display: flex;
+  gap: 0.75rem;
+  margin-bottom: 2rem;
+  flex-wrap: wrap;
+}
+
+.section {
+  margin-bottom: 2.5rem;
+}
+
+.section h2 {
+  margin: 0 0 1.25rem;
+  font-size: 1.5rem;
+  text-transform: uppercase;
+  letter-spacing: -0.01em;
+}
+
+.stats-grid {
+  display: grid;
+  grid-template-columns: repeat(auto-fit, minmax(280px, 1fr));
+  gap: 1.25rem;
+}
+
+.stat-box {
+  padding: 1.6rem;
+}
+
+.stat-box h3 {
+  margin: 0 0 1rem;
+  font-size: 1.15rem;
+  padding-bottom: 0.75rem;
+  border-bottom: 2px solid var(--border-soft);
+}
+
+.stat-item {
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+  padding: 0.7rem 0;
+  border-bottom: 1px solid var(--border-soft);
+}
+
+.stat-item:last-child {
+  border-bottom: none;
+}
+
+.stat-item span {
+  color: var(--text-soft);
+  font-weight: 500;
+}
+
+.stat-item strong {
+  font-family: var(--font-display);
+  color: var(--text-main);
+  font-size: 1.25rem;
+  font-weight: 800;
+}
+
+/* ----- Comparaison ----- */
+.compare-section {
+  margin-top: 2rem;
+  padding: 1.6rem;
+  background: var(--surface);
+  border: 1px solid var(--border-soft);
+  border-radius: var(--r-lg);
+  box-shadow: var(--shadow-card);
+}
+
+.compare-section h3 {
+  margin: 0 0 1rem;
+}
+
+.compare-form {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  gap: 0.75rem;
+}
+
+.compare-form span {
+  font-weight: 800;
+  color: var(--text-faint);
+  text-transform: uppercase;
+}
+
+.compare-result {
+  display: grid;
+  grid-template-columns: repeat(auto-fit, minmax(140px, 1fr));
+  gap: 1rem;
+  margin-top: 1.25rem;
+  padding-top: 1.25rem;
+  border-top: 2px solid var(--border-soft);
+}
+
+.compare-result .stat-item {
+  flex-direction: column;
+  gap: 0.3rem;
+  padding: 1rem;
+  background: var(--surface-muted);
+  border-radius: var(--r-md);
+  border: none;
+  text-align: center;
+}
+
+/* ----- Rapports générés ----- */
+.reports-list {
+  display: grid;
+  grid-template-columns: repeat(auto-fill, minmax(320px, 1fr));
+  gap: 1.25rem;
+}
+
+.report-card {
+  padding: 1.5rem;
+}
+
+.report-header {
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+  gap: 0.75rem;
+  margin-bottom: 1.25rem;
+  padding-bottom: 1rem;
+  border-bottom: 2px solid var(--border-soft);
+}
+
+.report-header h3 {
+  margin: 0;
+  font-size: 1.15rem;
+  text-transform: capitalize;
+}
+
+.date {
+  color: var(--text-faint);
+  font-size: 0.85rem;
+  font-weight: 600;
+  white-space: nowrap;
+}
+
+.report-stats {
+  display: grid;
+  grid-template-columns: repeat(auto-fit, minmax(130px, 1fr));
+  gap: 0.75rem;
+}
+
+.report-stat {
+  text-align: center;
+  padding: 1rem 0.75rem;
+  background: var(--surface-muted);
+  border-radius: var(--r-md);
+}
+
+.report-stat span {
+  display: block;
+  color: var(--text-faint);
+  font-size: 0.72rem;
+  font-weight: 700;
+  text-transform: uppercase;
+  letter-spacing: 0.02em;
+  margin-bottom: 0.35rem;
+}
+
+.report-stat strong {
+  display: block;
+  font-family: var(--font-display);
+  font-size: 1.5rem;
+  font-weight: 800;
+  color: var(--text-main);
+}
+
+@media (max-width: 640px) {
+  .actions .btn { flex: 1; }
+}

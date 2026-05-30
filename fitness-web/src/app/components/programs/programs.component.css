@@ -1,0 +1,80 @@
+/* Styles spécifiques aux programmes — le reste hérite du design system global */
+
+.programs-grid {
+  display: grid;
+  grid-template-columns: repeat(auto-fill, minmax(280px, 1fr));
+  gap: 1.25rem;
+}
+
+.program-card {
+  padding: 1.5rem;
+  display: flex;
+  flex-direction: column;
+  gap: 0.85rem;
+}
+
+.program-card.enrolled {
+  border-color: rgba(22, 179, 100, 0.35);
+}
+
+.program-card.enrolled::after {
+  content: '';
+  position: absolute;
+}
+
+.program-card-header {
+  display: flex;
+  justify-content: space-between;
+  align-items: flex-start;
+  gap: 0.75rem;
+}
+
+.program-card-header h3 {
+  margin: 0;
+  font-size: 1.2rem;
+}
+
+.program-badges {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 0.4rem;
+  justify-content: flex-end;
+}
+
+.program-desc {
+  margin: 0;
+  color: var(--text-soft);
+  font-size: 0.92rem;
+  line-height: 1.55;
+  flex: 1;
+}
+
+.program-meta {
+  display: flex;
+  flex-direction: column;
+  gap: 0.4rem;
+}
+
+.program-meta span {
+  font-size: 0.88rem;
+  font-weight: 600;
+  color: var(--text-soft);
+}
+
+.program-notes {
+  margin: 0;
+  padding: 0.75rem 1rem;
+  background: var(--surface-muted);
+  border-left: 3px solid var(--info);
+  border-radius: var(--r-md);
+  font-size: 0.88rem;
+  color: var(--text-soft);
+}
+
+.program-card .btn-full {
+  margin-top: auto;
+}
+
+@media (max-width: 640px) {
+  .programs-grid { grid-template-columns: 1fr; }
+}

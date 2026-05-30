@@ -1,0 +1,73 @@
+<div class="auth-page">
+  <div class="auth-panel">
+    <div class="auth-copy">
+      <span class="eyebrow">Commencez fort</span>
+      <h1>Créez votre espace fitness</h1>
+      <p>Inscrivez-vous une fois, puis gérez vos activités, objectifs, nutrition, récupération, défis et rapports depuis un seul tableau de bord.</p>
+    </div>
+
+    <div class="auth-card register-card">
+      <h2>Créer un compte</h2>
+
+      <div *ngIf="error" class="alert alert-error">
+        {{ error }}
+      </div>
+
+      <form (ngSubmit)="register()">
+        <div class="form-grid">
+          <div class="form-group">
+            <label for="firstName">Prénom</label>
+            <input type="text" id="firstName" [(ngModel)]="firstName" name="firstName" placeholder="Ahmed" required>
+          </div>
+
+          <div class="form-group">
+            <label for="lastName">Nom</label>
+            <input type="text" id="lastName" [(ngModel)]="lastName" name="lastName" placeholder="Ben Ali" required>
+          </div>
+
+          <div class="form-group form-group-full">
+            <label for="email">E-mail</label>
+            <input type="email" id="email" [(ngModel)]="email" name="email" placeholder="utilisateur@exemple.com" required>
+          </div>
+
+          <div class="form-group form-group-full">
+            <label for="password">Mot de passe</label>
+            <input type="password" id="password" [(ngModel)]="password" name="password" placeholder="MotDePasse123!" required>
+          </div>
+
+          <div class="form-group">
+            <label for="dateOfBirth">Date de naissance</label>
+            <input type="date" id="dateOfBirth" [(ngModel)]="dateOfBirth" name="dateOfBirth" required>
+          </div>
+
+          <div class="form-group">
+            <label for="gender">Genre</label>
+            <select id="gender" [(ngModel)]="gender" name="gender">
+              <option value="MALE">Homme</option>
+              <option value="FEMALE">Femme</option>
+            </select>
+          </div>
+
+          <div class="form-group">
+            <label for="weight">Poids (kg)</label>
+            <input type="number" id="weight" [(ngModel)]="weight" name="weight" min="1" step="0.1" required>
+          </div>
+
+          <div class="form-group">
+            <label for="height">Taille (cm)</label>
+            <input type="number" id="height" [(ngModel)]="height" name="height" min="1" step="0.1" required>
+          </div>
+        </div>
+
+        <button type="submit" [disabled]="loading" class="btn btn-primary">
+          {{ loading ? 'Inscription en cours...' : "S'inscrire" }}
+        </button>
+      </form>
+
+      <p class="text-center">
+        Déjà un compte ?
+        <a routerLink="/login">Se connecter</a>
+      </p>
+    </div>
+  </div>
+</div>

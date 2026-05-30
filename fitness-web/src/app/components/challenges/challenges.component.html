@@ -1,0 +1,160 @@
+<div class="page-container">
+  <div class="page-header">
+    <h1>Défis & Badges</h1>
+    <button (click)="showCreateForm = !showCreateForm; showScoreForm = false; showLeaderboard = false" class="btn btn-primary">
+      {{ showCreateForm ? 'Annuler' : '+ Créer un défi' }}
+    </button>
+  </div>
+
+  <div *ngIf="error" class="alert alert-error">{{ error }}</div>
+
+  <!-- FORMULAIRE CRÉATION DÉFI -->
+  <div *ngIf="showCreateForm" class="form-card">
+    <h2>Créer un nouveau défi</h2>
+    <form (ngSubmit)="createChallenge()">
+      <div class="form-group">
+        <label>Nom du défi *</label>
+        <input [(ngModel)]="createForm.name" name="name" placeholder="ex. 50 km en 1 semaine" required>
+      </div>
+      <div class="form-group">
+        <label>Description</label>
+        <textarea [(ngModel)]="createForm.description" name="description" rows="2"
+          placeholder="Décrivez le défi..."></textarea>
+      </div>
+      <div class="form-row">
+        <div class="form-group">
+          <label>Type d'activité *</label>
+          <select [(ngModel)]="createForm.activityType" name="activityType" required>
+            <option *ngFor="let t of activityTypes" [value]="t">{{ t }}</option>
+          </select>
+        </div>
+        <div class="form-group">
+          <label>Valeur cible *</label>
+          <input type="number" [(ngModel)]="createForm.targetValue" name="targetValue" min="0" step="0.1" required>
+        </div>
+      </div>
+      <div class="form-row">
+        <div class="form-group">
+          <label>Unité</label>
+          <input [(ngModel)]="createForm.unit" name="unit" placeholder="km, pas, min...">
+        </div>
+        <div class="form-group">
+          <label>Date de début *</label>
+          <input type="date" [(ngModel)]="createForm.startDate" name="startDate" required>
+        </div>
+      </div>
+      <div class="form-group">
+        <label>Date de fin *</label>
+        <input type="date" [(ngModel)]="createForm.endDate" name="endDate" required>
+      </div>
+      <div class="form-actions">
+        <button type="submit" class="btn btn-primary">Créer le défi</button>
+        <button type="button" (click)="showCreateForm = false" class="btn btn-secondary">Annuler</button>
+      </div>
+    </form>
+  </div>
+
+  <!-- FORMULAIRE MISE À JOUR SCORE -->
+  <div *ngIf="showScoreForm" class="form-card form-card-edit">
+    <h2>Mettre à jour mon score</h2>
+    <form (ngSubmit)="submitScore()">
+      <div class="form-group">
+        <label>Mon score</label>
+        <input type="number" [(ngModel)]="myScore" name="myScore" min="0" step="0.1">
+      </div>
+      <div class="form-actions">
+        <button type="submit" class="btn btn-primary">Soumettre le score</button>
+        <button type="button" (click)="cancelScore()" class="btn btn-secondary">Annuler</button>
+      </div>
+    </form>
+  </div>
+
+  <!-- CLASSEMENT -->
+  <div *ngIf="showLeaderboard" class="leaderboard-card">
+    <div class="leaderboard-header">
+      <h2>🏆 Classement</h2>
+      <button (click)="closeLeaderboard()" class="btn btn-small btn-secondary">Fermer</button>
+    </div>
+    <div *ngIf="leaderboard.length === 0" class="empty-state">Aucun participant pour l'instant.</div>
+    <div *ngFor="let entry of leaderboard; let i = index" class="leaderboard-row"
+      [ngClass]="{'gold': i === 0, 'silver': i === 1, 'bronze': i === 2}">
+      <span class="rank">{{ i + 1 }}</span>
+      <span class="participant">{{ entry.user?.firstName || entry.user?.email || ('Utilisateur #' + entry.id) }}</span>
+      <span class="score">{{ entry.score }} pts</span>
+    </div>
+  </div>
+
+  <!-- ONGLETS -->
+  <div class="tabs">
+    <button [class.active]="activeTab === 'active'" (click)="activeTab = 'active'" class="tab-btn">Actifs</button>
+    <button [class.active]="activeTab === 'all'" (click)="activeTab = 'all'" class="tab-btn">Tous les défis</button>
+    <button [class.active]="activeTab === 'badges'" (click)="activeTab = 'badges'" class="tab-btn">
+      Badges
+      <span *ngIf="myBadges.length > 0" class="badge-count">{{ myBadges.length }}</span>
+    </button>
+  </div>
+
+  <div *ngIf="loading" class="spinner">Chargement...</div>
+
+  <!-- DÉFIS ACTIFS -->
+  <div *ngIf="!loading && activeTab === 'active'">
+    <div *ngIf="activeChallenges.length === 0" class="empty-state">Aucun défi actif en ce moment.</div>
+    <div class="challenges-grid">
+      <div *ngFor="let challenge of activeChallenges" class="challenge-card">
+        <div class="challenge-header">
+          <h3>{{ challenge.name }}</h3>
+          <span class="badge badge-type">{{ challenge.activityType }}</span>
+        </div>
+        <p>{{ challenge.description }}</p>
+        <div class="challenge-meta">
+          <span>🎯 {{ challenge.targetValue }} {{ challenge.unit }}</span>
+          <span>📅 {{ challenge.startDate | date:'dd/MM' }} → {{ challenge.endDate | date:'dd/MM' }}</span>
+        </div>
+        <div class="challenge-actions">
+          <button (click)="joinChallenge(challenge.id)" class="btn btn-primary btn-small">Rejoindre</button>
+          <button (click)="viewLeaderboard(challenge.id)" class="btn btn-secondary btn-small">Classement</button>
+          <button (click)="openUpdateScore(challenge.id)" class="btn btn-outline btn-small">Mettre à jour le score</button>
+        </div>
+      </div>
+    </div>
+  </div>
+
+  <!-- TOUS LES DÉFIS -->
+  <div *ngIf="!loading && activeTab === 'all'">
+    <div *ngIf="allChallenges.length === 0" class="empty-state">Aucun défi trouvé.</div>
+    <div class="challenges-grid">
+      <div *ngFor="let challenge of allChallenges" class="challenge-card">
+        <div class="challenge-header">
+          <h3>{{ challenge.name }}</h3>
+          <div>
+            <span class="badge badge-type">{{ challenge.activityType }}</span>
+            <span class="badge" [ngClass]="'status-' + (challenge.status || '').toLowerCase()">{{ challenge.status }}</span>
+          </div>
+        </div>
+        <p>{{ challenge.description }}</p>
+        <div class="challenge-meta">
+          <span>🎯 {{ challenge.targetValue }} {{ challenge.unit }}</span>
+          <span>📅 {{ challenge.startDate | date:'dd/MM/yyyy' }} → {{ challenge.endDate | date:'dd/MM/yyyy' }}</span>
+        </div>
+        <div class="challenge-actions">
+          <button (click)="joinChallenge(challenge.id)" class="btn btn-primary btn-small">Rejoindre</button>
+          <button (click)="viewLeaderboard(challenge.id)" class="btn btn-secondary btn-small">Classement</button>
+        </div>
+      </div>
+    </div>
+  </div>
+
+  <!-- BADGES -->
+  <div *ngIf="activeTab === 'badges'">
+    <p class="badges-earned">Vous avez obtenu <strong>{{ myBadges.length }}</strong> badge(s).</p>
+    <div *ngIf="badges.length === 0" class="empty-state">Aucun badge disponible.</div>
+    <div class="badges-grid">
+      <div *ngFor="let badge of badges" class="badge-card" [class.earned]="isBadgeEarned(badge.id)">
+        <div class="badge-icon">{{ isBadgeEarned(badge.id) ? '🏆' : '🔒' }}</div>
+        <h3>{{ badge.name }}</h3>
+        <p>{{ badge.description }}</p>
+        <span *ngIf="isBadgeEarned(badge.id)" class="earned-label">Obtenu !</span>
+      </div>
+    </div>
+  </div>
+</div>

@@ -1,0 +1,164 @@
+<div class="page-container">
+  <h1>Rapports & Analyses</h1>
+
+  <div *ngIf="error" class="alert alert-error">{{ error }}</div>
+
+  <div class="actions">
+    <button (click)="generateWeeklyReport()" class="btn btn-primary">Générer un rapport hebdomadaire</button>
+    <button (click)="generateMonthlyReport()" class="btn btn-primary">Générer un rapport mensuel</button>
+    <button (click)="exportToCsv()" class="btn btn-secondary">Exporter en CSV</button>
+  </div>
+
+  <div *ngIf="loading" class="spinner">Chargement des rapports...</div>
+
+  <div *ngIf="!loading">
+    <div class="section">
+      <h2>Analyses de performance</h2>
+      <div class="stats-grid">
+        <div *ngIf="weeklyStats" class="stat-box">
+          <h3>Performance hebdomadaire</h3>
+          <div class="stat-item">
+            <span>Activités :</span>
+            <strong>{{ weeklyStats.totalActivities }}</strong>
+          </div>
+          <div class="stat-item">
+            <span>Calories brûlées :</span>
+            <strong>{{ weeklyStats.totalCaloriesBurned }}</strong>
+          </div>
+          <div class="stat-item">
+            <span>Distance :</span>
+            <strong>{{ weeklyStats.totalDistanceKm }} km</strong>
+          </div>
+          <div class="stat-item">
+            <span>Durée :</span>
+            <strong>{{ weeklyStats.totalDurationMinutes }} min</strong>
+          </div>
+          <div class="stat-item">
+            <span>Vitesse moy. :</span>
+            <strong>{{ weeklyStats.averageSpeedKmh | number:'1.1-1' }} km/h</strong>
+          </div>
+          <div class="stat-item">
+            <span>FC moy. :</span>
+            <strong>{{ weeklyStats.averageHeartRate }} bpm</strong>
+          </div>
+        </div>
+
+        <div *ngIf="monthlyStats" class="stat-box">
+          <h3>Performance mensuelle</h3>
+          <div class="stat-item">
+            <span>Activités :</span>
+            <strong>{{ monthlyStats.totalActivities }}</strong>
+          </div>
+          <div class="stat-item">
+            <span>Calories brûlées :</span>
+            <strong>{{ monthlyStats.totalCaloriesBurned }}</strong>
+          </div>
+          <div class="stat-item">
+            <span>Distance :</span>
+            <strong>{{ monthlyStats.totalDistanceKm }} km</strong>
+          </div>
+          <div class="stat-item">
+            <span>Durée :</span>
+            <strong>{{ monthlyStats.totalDurationMinutes }} min</strong>
+          </div>
+          <div class="stat-item">
+            <span>Vitesse moy. :</span>
+            <strong>{{ monthlyStats.averageSpeedKmh | number:'1.1-1' }} km/h</strong>
+          </div>
+          <div class="stat-item">
+            <span>FC moy. :</span>
+            <strong>{{ monthlyStats.averageHeartRate }} bpm</strong>
+          </div>
+        </div>
+
+        <div *ngIf="yearlyStats" class="stat-box">
+          <h3>Performance annuelle</h3>
+          <div class="stat-item">
+            <span>Activités :</span>
+            <strong>{{ yearlyStats.totalActivities }}</strong>
+          </div>
+          <div class="stat-item">
+            <span>Calories brûlées :</span>
+            <strong>{{ yearlyStats.totalCaloriesBurned }}</strong>
+          </div>
+          <div class="stat-item">
+            <span>Distance :</span>
+            <strong>{{ yearlyStats.totalDistanceKm }} km</strong>
+          </div>
+          <div class="stat-item">
+            <span>Durée :</span>
+            <strong>{{ yearlyStats.totalDurationMinutes }} min</strong>
+          </div>
+          <div class="stat-item">
+            <span>FC moy. :</span>
+            <strong>{{ yearlyStats.averageHeartRate }} bpm</strong>
+          </div>
+        </div>
+      </div>
+
+      <div class="compare-section">
+        <h3>Comparer des périodes</h3>
+        <div class="compare-form">
+          <select [(ngModel)]="comparePeriod1" name="comparePeriod1">
+            <option value="week">Cette semaine</option>
+            <option value="month">Ce mois</option>
+            <option value="year">Cette année</option>
+          </select>
+          <span>vs</span>
+          <select [(ngModel)]="comparePeriod2" name="comparePeriod2">
+            <option value="week">Cette semaine</option>
+            <option value="month">Ce mois</option>
+            <option value="year">Cette année</option>
+          </select>
+          <button (click)="comparePeriodsAction()" class="btn btn-secondary">Comparer</button>
+        </div>
+        <div *ngIf="compareResult" class="compare-result">
+          <div class="stat-item"><span>Activités :</span><strong>{{ compareResult.totalActivities }}</strong></div>
+          <div class="stat-item"><span>Distance :</span><strong>{{ compareResult.totalDistanceKm }} km</strong></div>
+          <div class="stat-item"><span>Calories :</span><strong>{{ compareResult.totalCaloriesBurned }}</strong></div>
+        </div>
+      </div>
+    </div>
+
+    <div class="section">
+      <h2>Rapports générés</h2>
+      <div *ngIf="reports.length === 0" class="empty-state">
+        Aucun rapport généré pour l'instant.
+      </div>
+      <div class="reports-list">
+        <div *ngFor="let report of reports" class="report-card">
+          <div class="report-header">
+            <h3>Rapport {{ report.reportType }}</h3>
+            <span class="date">{{ report.createdAt | date:'short' }}</span>
+          </div>
+          <div class="report-stats">
+            <div class="report-stat">
+              <span>Activités :</span>
+              <strong>{{ report.totalActivities ?? 0 }}</strong>
+            </div>
+            <div class="report-stat">
+              <span>Calories :</span>
+              <strong>{{ report.totalCaloriesBurned ?? 0 }}</strong>
+            </div>
+            <div class="report-stat">
+              <span>Distance :</span>
+              <strong>{{ report.totalDistanceKm ?? 0 }} km</strong>
+            </div>
+            <div class="report-stat">
+              <span>Durée :</span>
+              <strong>{{ report.totalDurationMinutes ?? 0 }} min</strong>
+            </div>
+            <div class="report-stat">
+              <span>Objectifs atteints :</span>
+              <strong>{{ report.goalsCompleted ?? 0 }}</strong>
+            </div>
+            <div *ngIf="report.period" class="report-stat">
+              <span>Période :</span>
+              <strong>{{ report.period }}</strong>
+            </div>
+          </div>
+        </div>
+      </div>
+    </div>
+  </div>
+</div>

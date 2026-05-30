@@ -1,0 +1,229 @@
+<div class="page-container">
+  <div class="page-header">
+    <h1>Nutrition</h1>
+    <button (click)="showForm = !showForm" class="btn btn-primary">
+      {{ showForm ? 'Annuler' : '+ Enregistrer un repas' }}
+    </button>
+  </div>
+
+  <div *ngIf="error" class="alert alert-error">{{ error }}</div>
+
+  <!-- FORMULAIRE AJOUT REPAS -->
+  <div *ngIf="showForm" class="form-card">
+    <h2>Enregistrer un repas</h2>
+    <form (ngSubmit)="addMeal()">
+      <div class="form-row">
+        <div class="form-group">
+          <label>Type de repas *</label>
+          <select [(ngModel)]="mealType" name="mealType" required>
+            <option *ngFor="let t of mealTypes" [value]="t">{{ t }}</option>
+          </select>
+        </div>
+        <div class="form-group">
+          <label>Date *</label>
+          <input type="date" [(ngModel)]="mealDate" name="mealDate" required>
+        </div>
+      </div>
+      <div class="form-group">
+        <label>Nom du repas</label>
+        <input [(ngModel)]="mealName" name="mealName" placeholder="ex. Petit-déjeuner aux œufs">
+      </div>
+      <div class="form-row">
+        <div class="form-group">
+          <label>Calories (kcal)</label>
+          <input type="number" [(ngModel)]="totalCalories" name="totalCalories" min="0">
+        </div>
+        <div class="form-group">
+          <label>Protéines (g)</label>
+          <input type="number" [(ngModel)]="totalProteins" name="totalProteins" min="0" step="0.1">
+        </div>
+      </div>
+      <div class="form-row">
+        <div class="form-group">
+          <label>Glucides (g)</label>
+          <input type="number" [(ngModel)]="totalCarbs" name="totalCarbs" min="0" step="0.1">
+        </div>
+        <div class="form-group">
+          <label>Lipides (g)</label>
+          <input type="number" [(ngModel)]="totalFats" name="totalFats" min="0" step="0.1">
+        </div>
+      </div>
+      <div class="form-row">
+        <div class="form-group">
+          <label>Aliment *</label>
+          <select [(ngModel)]="selectedFoodId" name="selectedFoodId" required>
+            <option [value]="0" disabled>Sélectionner un aliment</option>
+            <option *ngFor="let food of foodItems" [value]="food.id">
+              {{ food.name }} ({{ food.caloriesPer100g ?? 0 }} kcal/100g)
+            </option>
+          </select>
+        </div>
+        <div class="form-group">
+          <label>Quantité (g)</label>
+          <input type="number" [(ngModel)]="quantityGrams" name="quantityGrams" min="1" step="1">
+        </div>
+      </div>
+      <div class="form-group">
+        <label>Notes</label>
+        <input [(ngModel)]="notes" name="notes" placeholder="Notes supplémentaires...">
+      </div>
+      <div class="form-actions">
+        <button type="submit" class="btn btn-primary">Enregistrer le repas</button>
+        <button type="button" (click)="showForm = false" class="btn btn-secondary">Annuler</button>
+      </div>
+    </form>
+  </div>
+
+  <!-- ONGLETS -->
+  <div class="tabs">
+    <button [class.active]="activeTab === 'today'" (click)="activeTab = 'today'" class="tab-btn">Repas du jour</button>
+    <button [class.active]="activeTab === 'summary'" (click)="activeTab = 'summary'; loadSummary()" class="tab-btn">Résumé journalier</button>
+    <button [class.active]="activeTab === 'history'" (click)="activeTab = 'history'" class="tab-btn">Historique</button>
+    <button [class.active]="activeTab === 'foods'" (click)="activeTab = 'foods'" class="tab-btn">Base alimentaire</button>
+  </div>
+
+  <!-- REPAS DU JOUR -->
+  <div *ngIf="activeTab === 'today'" class="tab-content">
+    <div class="filter-bar">
+      <div class="form-group">
+        <label>Filtrer par date</label>
+        <input type="date" [(ngModel)]="filterDate" name="filterDate" (change)="onFilterDateChange()">
+      </div>
+    </div>
+    <div *ngIf="loading" class="spinner">Chargement des repas...</div>
+    <div *ngIf="!loading">
+      <div *ngIf="meals.length === 0" class="empty-state">Aucun repas enregistré pour cette date.</div>
+      <div *ngFor="let meal of meals" class="meal-card">
+        <div class="meal-header">
+          <div>
+            <h3>{{ meal.name || meal.mealType }}</h3>
+            <span class="badge">{{ meal.mealType }}</span>
+          </div>
+          <span class="meal-date">{{ meal.mealDate | date:'dd/MM/yyyy' }}</span>
+        </div>
+        <div class="meal-macros">
+          <div class="macro"><span>Calories</span><strong>{{ meal.totalCalories }} kcal</strong></div>
+          <div class="macro"><span>Protéines</span><strong>{{ meal.totalProteins }}g</strong></div>
+          <div class="macro"><span>Glucides</span><strong>{{ meal.totalCarbs }}g</strong></div>
+          <div class="macro"><span>Lipides</span><strong>{{ meal.totalFats }}g</strong></div>
+        </div>
+        <p *ngIf="meal.notes" class="meal-notes">{{ meal.notes }}</p>
+        <div class="meal-actions">
+          <button (click)="deleteMeal(meal.id)" class="btn btn-small btn-danger">Supprimer</button>
+        </div>
+      </div>
+    </div>
+  </div>
+
+  <!-- RÉSUMÉ JOURNALIER -->
+  <div *ngIf="activeTab === 'summary'" class="tab-content">
+    <div class="filter-bar">
+      <div class="form-group">
+        <label>Résumé du</label>
+        <input type="date" [(ngModel)]="summaryDate" name="summaryDate" (change)="onSummaryDateChange()">
+      </div>
+    </div>
+    <div *ngIf="summary" class="summary-card">
+      <h3>Résumé nutritionnel — {{ summary.date | date:'dd/MM/yyyy' }}</h3>
+      <div class="summary-grid">
+        <div class="summary-item calories">
+          <span class="summary-label">Calories</span>
+          <strong class="summary-value">{{ summary.totalCalories | number:'1.0-0' }} kcal</strong>
+        </div>
+        <div class="summary-item proteins">
+          <span class="summary-label">Protéines</span>
+          <strong class="summary-value">{{ summary.totalProteins | number:'1.1-1' }} g</strong>
+        </div>
+        <div class="summary-item carbs">
+          <span class="summary-label">Glucides</span>
+          <strong class="summary-value">{{ summary.totalCarbs | number:'1.1-1' }} g</strong>
+        </div>
+        <div class="summary-item fats">
+          <span class="summary-label">Lipides</span>
+          <strong class="summary-value">{{ summary.totalFats | number:'1.1-1' }} g</strong>
+        </div>
+      </div>
+    </div>
+    <div *ngIf="!summary" class="empty-state">Aucune donnée nutritionnelle pour cette date.</div>
+  </div>
+
+  <!-- HISTORIQUE -->
+  <div *ngIf="activeTab === 'history'" class="tab-content">
+    <div class="filter-bar">
+      <div class="form-row">
+        <div class="form-group">
+          <label>Du</label>
+          <input type="date" [(ngModel)]="historyFrom" name="historyFrom">
+        </div>
+        <div class="form-group">
+          <label>Au</label>
+          <input type="date" [(ngModel)]="historyTo" name="historyTo">
+        </div>
+        <div class="filter-actions">
+          <button (click)="loadHistory()" class="btn btn-secondary">Charger l'historique</button>
+        </div>
+      </div>
+    </div>
+    <div *ngIf="historyLoading" class="spinner">Chargement de l'historique...</div>
+    <div *ngIf="!historyLoading">
+      <div *ngIf="historyMeals.length === 0" class="empty-state">Sélectionnez une plage de dates et cliquez sur "Charger l'historique".</div>
+      <div *ngFor="let meal of historyMeals" class="meal-card">
+        <div class="meal-header">
+          <div>
+            <h3>{{ meal.name || meal.mealType }}</h3>
+            <span class="badge">{{ meal.mealType }}</span>
+          </div>
+          <span class="meal-date">{{ meal.mealDate | date:'dd/MM/yyyy' }}</span>
+        </div>
+        <div class="meal-macros">
+          <div class="macro"><span>Cal</span><strong>{{ meal.totalCalories }}</strong></div>
+          <div class="macro"><span>Prot</span><strong>{{ meal.totalProteins }}g</strong></div>
+          <div class="macro"><span>Gluc</span><strong>{{ meal.totalCarbs }}g</strong></div>
+          <div class="macro"><span>Lip</span><strong>{{ meal.totalFats }}g</strong></div>
+        </div>
+      </div>
+    </div>
+  </div>
+
+  <!-- BASE ALIMENTAIRE -->
+  <div *ngIf="activeTab === 'foods'" class="tab-content">
+    <div class="filter-bar">
+      <div class="form-row">
+        <div class="form-group">
+          <label>Rechercher un aliment</label>
+          <input [(ngModel)]="foodSearchQuery" name="foodSearch" placeholder="ex. pomme, poulet...">
+        </div>
+        <div class="filter-actions">
+          <button (click)="searchFoods()" class="btn btn-secondary">Rechercher</button>
+        </div>
+      </div>
+    </div>
+    <div *ngIf="foodSearchResults.length > 0" class="food-results">
+      <div *ngFor="let food of foodSearchResults" class="food-card">
+        <h4>{{ food.name }}</h4>
+        <div class="food-macros">
+          <span>{{ food.caloriesPer100g ?? 0 }} kcal</span>
+          <span>P : {{ food.proteinsPer100g ?? 0 }}g</span>
+          <span>G : {{ food.carbsPer100g ?? 0 }}g</span>
+          <span>L : {{ food.fatsPer100g ?? 0 }}g</span>
+        </div>
+        <p class="food-serving">Pour 100g</p>
+      </div>
+    </div>
+    <div *ngIf="foodSearchResults.length === 0" class="empty-state">
+      Recherchez ci-dessus pour trouver des aliments dans la base de données.
+    </div>
+    <div *ngIf="foodSearchResults.length === 0 && foodItems.length > 0">
+      <h3>Tous les aliments ({{ foodItems.length }})</h3>
+      <div *ngFor="let food of foodItems" class="food-card">
+        <h4>{{ food.name }}</h4>
+        <div class="food-macros">
+          <span>{{ food.caloriesPer100g ?? 0 }} kcal</span>
+          <span>P : {{ food.proteinsPer100g ?? 0 }}g</span>
+          <span>G : {{ food.carbsPer100g ?? 0 }}g</span>
+          <span>L : {{ food.fatsPer100g ?? 0 }}g</span>
+        </div>
+      </div>
+    </div>
+  </div>
+</div>

@@ -1,0 +1,12 @@
+export { LoginComponent } from './login/login.component';
+export { RegisterComponent } from './register/register.component';
+export { DashboardComponent } from './dashboard/dashboard.component';
+export { ActivitiesComponent } from './activities/activities.component';
+export { GoalsComponent } from './goals/goals.component';
+export { NutritionComponent } from './nutrition/nutrition.component';
+export { ProgramsComponent } from './programs/programs.component';
+export { RecoveryComponent } from './recovery/recovery.component';
+export { ChallengesComponent } from './challenges/challenges.component';
+export { NotificationsComponent } from './notifications/notifications.component';
+export { ReportsComponent } from './reports/reports.component';
+export { ProfileComponent } from './profile/profile.component';

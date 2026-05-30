@@ -1,0 +1,183 @@
+<div class="page-container">
+  <div class="page-header">
+    <h1>Activités</h1>
+    <button (click)="showForm = !showForm; showEditForm = false" class="btn btn-primary">
+      {{ showForm ? 'Annuler' : '+ Ajouter une activité' }}
+    </button>
+  </div>
+
+  <div *ngIf="error" class="alert alert-error">{{ error }}</div>
+
+  <!-- FORMULAIRE AJOUT -->
+  <div *ngIf="showForm" class="form-card">
+    <h2>Enregistrer une activité</h2>
+    <form (ngSubmit)="addActivity()">
+      <div class="form-row">
+        <div class="form-group">
+          <label>Type *</label>
+          <select [(ngModel)]="form.type" name="type" required>
+            <option *ngFor="let t of activityTypes" [value]="t">{{ t }}</option>
+          </select>
+        </div>
+        <div class="form-group">
+          <label>Durée (min) *</label>
+          <input type="number" [(ngModel)]="form.durationMinutes" name="durationMinutes" min="1" required>
+        </div>
+      </div>
+      <div class="form-row">
+        <div class="form-group">
+          <label>Calories brûlées</label>
+          <div class="input-with-action">
+            <input type="number" [(ngModel)]="form.caloriesBurned" name="caloriesBurned" min="0">
+            <button type="button" (click)="estimateCalories()" [disabled]="estimatingCalories"
+                    class="btn btn-primary btn-small" title="Estimation par intelligence artificielle">
+              {{ estimatingCalories ? 'Calcul...' : 'Estimer (IA)' }}
+            </button>
+          </div>
+          <small class="ai-hint">Estimé par IA selon ta durée, ta FC et ton profil.</small>
+        </div>
+        <div class="form-group">
+          <label>Distance (km)</label>
+          <input type="number" [(ngModel)]="form.distanceKm" name="distanceKm" min="0" step="0.01">
+        </div>
+      </div>
+      <div class="form-row">
+        <div class="form-group">
+          <label>Vitesse moy. (km/h)</label>
+          <input type="number" [(ngModel)]="form.averageSpeedKmh" name="averageSpeedKmh" min="0" step="0.1">
+        </div>
+        <div class="form-group">
+          <label>FC moy. (bpm)</label>
+          <input type="number" [(ngModel)]="form.averageHeartRate" name="averageHeartRate" min="0">
+        </div>
+      </div>
+      <div class="form-row">
+        <div class="form-group">
+          <label>Cadence moy. (pas/min)</label>
+          <input type="number" [(ngModel)]="form.averageCadence" name="averageCadence" min="0">
+        </div>
+        <div class="form-group">
+          <label>Date de l'activité *</label>
+          <input type="datetime-local" [(ngModel)]="form.activityDate" name="activityDate" required>
+        </div>
+      </div>
+      <div class="form-group">
+        <label>Notes</label>
+        <textarea [(ngModel)]="form.notes" name="notes" rows="2" placeholder="Notes supplémentaires..."></textarea>
+      </div>
+      <div class="form-group checkbox-group">
+        <label>
+          <input type="checkbox" [(ngModel)]="form.fromSensor" name="fromSensor">
+          Importé depuis un capteur
+        </label>
+      </div>
+      <div class="form-actions">
+        <button type="submit" class="btn btn-primary">Enregistrer</button>
+        <button type="button" (click)="showForm = false" class="btn btn-secondary">Annuler</button>
+      </div>
+    </form>
+  </div>
+
+  <!-- FORMULAIRE MODIFICATION -->
+  <div *ngIf="showEditForm" class="form-card form-card-edit">
+    <h2>Modifier l'activité</h2>
+    <form (ngSubmit)="saveEdit()">
+      <div class="form-row">
+        <div class="form-group">
+          <label>Type *</label>
+          <select [(ngModel)]="editForm.type" name="editType" required>
+            <option *ngFor="let t of activityTypes" [value]="t">{{ t }}</option>
+          </select>
+        </div>
+        <div class="form-group">
+          <label>Durée (min) *</label>
+          <input type="number" [(ngModel)]="editForm.durationMinutes" name="editDuration" min="1" required>
+        </div>
+      </div>
+      <div class="form-row">
+        <div class="form-group">
+          <label>Calories brûlées</label>
+          <input type="number" [(ngModel)]="editForm.caloriesBurned" name="editCalories" min="0">
+        </div>
+        <div class="form-group">
+          <label>Distance (km)</label>
+          <input type="number" [(ngModel)]="editForm.distanceKm" name="editDistance" min="0" step="0.01">
+        </div>
+      </div>
+      <div class="form-row">
+        <div class="form-group">
+          <label>Vitesse moy. (km/h)</label>
+          <input type="number" [(ngModel)]="editForm.averageSpeedKmh" name="editSpeed" min="0" step="0.1">
+        </div>
+        <div class="form-group">
+          <label>FC moy. (bpm)</label>
+          <input type="number" [(ngModel)]="editForm.averageHeartRate" name="editHR" min="0">
+        </div>
+      </div>
+      <div class="form-group">
+        <label>Notes</label>
+        <textarea [(ngModel)]="editForm.notes" name="editNotes" rows="2"></textarea>
+      </div>
+      <div class="form-actions">
+        <button type="submit" class="btn btn-primary">Mettre à jour</button>
+        <button type="button" (click)="cancelEdit()" class="btn btn-secondary">Annuler</button>
+      </div>
+    </form>
+  </div>
+
+  <!-- FILTRES -->
+  <div class="filter-bar">
+    <h3>Filtrer les activités</h3>
+    <div class="filter-row">
+      <div class="form-group">
+        <label>Par type</label>
+        <select [(ngModel)]="filterType" name="filterType">
+          <option value="">Tous les types</option>
+          <option *ngFor="let t of activityTypes" [value]="t">{{ t }}</option>
+        </select>
+      </div>
+      <div class="form-group">
+        <label>Du</label>
+        <input type="datetime-local" [(ngModel)]="filterFrom" name="filterFrom">
+      </div>
+      <div class="form-group">
+        <label>Au</label>
+        <input type="datetime-local" [(ngModel)]="filterTo" name="filterTo">
+      </div>
+      <div class="filter-actions">
+        <button (click)="applyFilters()" class="btn btn-secondary">Appliquer</button>
+        <button (click)="clearFilters()" class="btn btn-outline">Réinitialiser</button>
+      </div>
+    </div>
+  </div>
+
+  <div *ngIf="loading" class="spinner">Chargement des activités...</div>
+
+  <div *ngIf="!loading" class="activities-list">
+    <div *ngIf="activities.length === 0" class="empty-state">
+      <p>Aucune activité trouvée. Commencez à enregistrer vos séances !</p>
+    </div>
+
+    <div *ngFor="let activity of activities" class="activity-card">
+      <div class="activity-header">
+        <h3>{{ activity.type }}</h3>
+        <span class="badge" [ngClass]="activity.fromSensor ? 'badge-sensor' : 'badge-manual'">
+          {{ activity.fromSensor ? 'Capteur' : 'Manuel' }}
+        </span>
+      </div>
+      <div class="activity-details">
+        <span><strong>{{ activity.durationMinutes }}</strong> min</span>
+        <span><strong>{{ activity.caloriesBurned }}</strong> kcal</span>
+        <span><strong>{{ activity.distanceKm }}</strong> km</span>
+        <span *ngIf="activity.averageHeartRate"><strong>{{ activity.averageHeartRate }}</strong> bpm</span>
+        <span *ngIf="activity.averageSpeedKmh"><strong>{{ activity.averageSpeedKmh }}</strong> km/h</span>
+      </div>
+      <p class="activity-date">{{ activity.activityDate | date:'dd/MM/yyyy HH:mm' }}</p>
+      <p *ngIf="activity.notes" class="activity-notes">{{ activity.notes }}</p>
+      <div class="activity-actions">
+        <button (click)="openEdit(activity)" class="btn btn-small btn-secondary">Modifier</button>
+        <button (click)="deleteActivity(activity.id)" class="btn btn-small btn-danger">Supprimer</button>
+      </div>
+    </div>
+  </div>
+</div>

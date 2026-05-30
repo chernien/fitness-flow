@@ -1,0 +1,121 @@
+/* Styles spécifiques à la récupération & blessures — le reste hérite du design system global */
+
+.tab-content {
+  display: grid;
+  gap: 1.25rem;
+}
+
+.card {
+  padding: 0;
+  overflow: hidden;
+  margin-bottom: 1.25rem;
+}
+
+.card-header {
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+  gap: 0.75rem;
+  padding: 1.1rem 1.5rem;
+  background: var(--surface-muted);
+  border-bottom: 1px solid var(--border-soft);
+}
+
+.card-header h3 {
+  margin: 0;
+  font-size: 1.15rem;
+}
+
+.card-badges {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 0.4rem;
+}
+
+/* ----- Badge de gravité ----- */
+.severity-badge {
+  display: inline-flex;
+  align-items: center;
+  padding: 0.3rem 0.8rem;
+  border-radius: var(--r-pill);
+  font-size: 0.76rem;
+  font-weight: 800;
+  text-transform: uppercase;
+  letter-spacing: 0.03em;
+  color: #fff;
+}
+
+.severity-badge.severity-high,
+.severity-badge.severity-severe,
+.severity-badge.severity-grave { background: var(--danger); }
+.severity-badge.severity-medium,
+.severity-badge.severity-moderate,
+.severity-badge.severity-moderee { background: var(--warning); color: var(--ink-900); }
+.severity-badge.severity-low,
+.severity-badge.severity-mild,
+.severity-badge.severity-legere { background: var(--success); }
+
+.card-body {
+  padding: 1.5rem;
+}
+
+.card-body p {
+  margin: 0 0 0.6rem;
+  color: var(--text-soft);
+}
+
+.card-body p:last-child {
+  margin-bottom: 0;
+}
+
+.card-body p strong {
+  color: var(--text-main);
+}
+
+/* ----- Grille de récupération ----- */
+.recovery-grid {
+  display: grid;
+  grid-template-columns: repeat(auto-fit, minmax(120px, 1fr));
+  gap: 0.75rem;
+}
+
+.recovery-grid > div {
+  display: flex;
+  flex-direction: column;
+  gap: 0.2rem;
+  padding: 0.85rem;
+  background: var(--surface-muted);
+  border-radius: var(--r-md);
+  text-align: center;
+}
+
+.recovery-grid span {
+  font-size: 0.72rem;
+  font-weight: 700;
+  letter-spacing: 0.02em;
+  text-transform: uppercase;
+  color: var(--text-faint);
+}
+
+.recovery-grid strong {
+  font-family: var(--font-display);
+  font-size: 1.2rem;
+  font-weight: 800;
+  color: var(--text-main);
+}
+
+.card-notes {
+  margin: 1rem 0 0;
+  padding: 0.75rem 1rem;
+  background: var(--surface-muted);
+  border-left: 3px solid var(--brand);
+  border-radius: var(--r-md);
+  font-size: 0.9rem;
+  color: var(--text-soft);
+}
+
+.card-actions {
+  padding: 0 1.5rem 1.5rem;
+  display: flex;
+  gap: 0.6rem;
+}

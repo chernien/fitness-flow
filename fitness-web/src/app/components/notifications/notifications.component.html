@@ -1,0 +1,78 @@
+<div class="page-container">
+  <div class="page-header">
+    <h1>Notifications</h1>
+    <div class="header-actions">
+      <span *ngIf="unreadCount > 0" class="unread-badge">{{ unreadCount }} non lue(s)</span>
+      <button (click)="toggleUnreadFilter()" class="btn btn-outline btn-small">
+        {{ showOnlyUnread ? 'Tout afficher' : 'Non lues uniquement' }}
+      </button>
+      <button *ngIf="unreadCount > 0" (click)="markAllAsRead()" class="btn btn-secondary btn-small">
+        Tout marquer comme lu
+      </button>
+      <button (click)="showScheduleForm = !showScheduleForm" class="btn btn-primary btn-small">
+        {{ showScheduleForm ? 'Annuler' : '+ Planifier' }}
+      </button>
+    </div>
+  </div>
+
+  <div *ngIf="error" class="alert alert-error">{{ error }}</div>
+
+  <!-- FORMULAIRE PLANIFICATION -->
+  <div *ngIf="showScheduleForm" class="form-card">
+    <h2>Planifier une notification</h2>
+    <form (ngSubmit)="scheduleNotification()">
+      <div class="form-row">
+        <div class="form-group">
+          <label>Type *</label>
+          <select [(ngModel)]="scheduleForm.type" name="schedType" required>
+            <option *ngFor="let t of notificationTypes" [value]="t">{{ t }}</option>
+          </select>
+        </div>
+        <div class="form-group">
+          <label>Planifié le *</label>
+          <input type="datetime-local" [(ngModel)]="scheduleForm.scheduledAt" name="scheduledAt"
+            [min]="minScheduledAt" required>
+        </div>
+      </div>
+      <div class="form-group">
+        <label>Titre *</label>
+        <input [(ngModel)]="scheduleForm.title" name="schedTitle" placeholder="ex. C'est l'heure de votre entraînement !" required>
+      </div>
+      <div class="form-group">
+        <label>Message *</label>
+        <textarea [(ngModel)]="scheduleForm.message" name="schedMessage" rows="2"
+          placeholder="ex. N'oubliez pas votre course du soir !" required></textarea>
+      </div>
+      <div class="form-actions">
+        <button type="submit" class="btn btn-primary">Planifier</button>
+        <button type="button" (click)="showScheduleForm = false" class="btn btn-secondary">Annuler</button>
+      </div>
+    </form>
+  </div>
+
+  <div *ngIf="loading" class="spinner">Chargement des notifications...</div>
+
+  <div *ngIf="!loading" class="notifications-list">
+    <div *ngIf="displayedNotifications.length === 0" class="empty-state">
+      {{ showOnlyUnread ? 'Aucune notification non lue.' : 'Aucune notification pour le moment.' }}
+    </div>
+
+    <div *ngFor="let n of displayedNotifications" class="notification-card" [class.unread]="!n.isRead">
+      <div class="notification-header">
+        <div class="notification-title-row">
+          <span *ngIf="!n.isRead" class="unread-dot"></span>
+          <h3>{{ n.title }}</h3>
+        </div>
+        <span class="notification-type">{{ n.type }}</span>
+      </div>
+      <p class="notification-message">{{ n.message }}</p>
+      <p class="notification-date">{{ n.createdAt | date:'dd/MM/yyyy HH:mm' }}</p>
+      <div class="notification-actions">
+        <button *ngIf="!n.isRead" (click)="markAsRead(n.id)" class="btn btn-small btn-secondary">
+          Marquer comme lu
+        </button>
+        <button (click)="deleteNotification(n.id)" class="btn btn-small btn-danger">Supprimer</button>
+      </div>
+    </div>
+  </div>
+</div>

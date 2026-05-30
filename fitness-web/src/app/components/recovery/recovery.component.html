@@ -1,0 +1,205 @@
+<div class="page-container">
+  <h1>Récupération & Blessures</h1>
+  <div *ngIf="error" class="alert alert-error">{{ error }}</div>
+
+  <div class="tabs">
+    <button [class.active]="activeTab === 'logs'" (click)="activeTab = 'logs'" class="tab-btn">Journaux de récupération</button>
+    <button [class.active]="activeTab === 'injuries'" (click)="activeTab = 'injuries'" class="tab-btn">Blessures</button>
+  </div>
+
+  <!-- ===== ONGLET JOURNAUX ===== -->
+  <div *ngIf="activeTab === 'logs'">
+    <div class="page-header">
+      <h2>Journaux de récupération</h2>
+      <button (click)="showLogForm = !showLogForm; showEditLogForm = false" class="btn btn-primary">
+        {{ showLogForm ? 'Annuler' : '+ Ajouter un journal' }}
+      </button>
+    </div>
+
+    <!-- FORMULAIRE AJOUT JOURNAL -->
+    <div *ngIf="showLogForm" class="form-card">
+      <h3>Nouveau journal de récupération</h3>
+      <form (ngSubmit)="addLog()">
+        <div class="form-row">
+          <div class="form-group">
+            <label>Date *</label>
+            <input type="date" [(ngModel)]="logForm.logDate" name="logDate" required>
+          </div>
+          <div class="form-group">
+            <label>Heures de sommeil</label>
+            <input type="number" [(ngModel)]="logForm.sleepHours" name="sleepHours" min="0" max="24" step="0.5">
+          </div>
+        </div>
+        <div class="form-row">
+          <div class="form-group">
+            <label>FC au repos (bpm)</label>
+            <input type="number" [(ngModel)]="logForm.restingHeartRate" name="restingHR" min="30" max="200">
+          </div>
+          <div class="form-group">
+            <label>Niveau de stress (1-10)</label>
+            <input type="number" [(ngModel)]="logForm.stressLevel" name="stressLevel" min="1" max="10">
+          </div>
+        </div>
+        <div class="form-row">
+          <div class="form-group">
+            <label>Niveau de fatigue (1-10)</label>
+            <input type="number" [(ngModel)]="logForm.fatigueLevel" name="fatigueLevel" min="1" max="10">
+          </div>
+          <div class="form-group">
+            <label>Hydratation (L)</label>
+            <input type="number" [(ngModel)]="logForm.hydrationLiters" name="hydration" min="0" max="10" step="0.5">
+          </div>
+        </div>
+        <div class="form-group checkbox-group">
+          <label>
+            <input type="checkbox" [(ngModel)]="logForm.stretchingDone" name="stretching">
+            Étirements effectués
+          </label>
+        </div>
+        <div class="form-group">
+          <label>Notes</label>
+          <textarea [(ngModel)]="logForm.notes" name="logNotes" rows="2"></textarea>
+        </div>
+        <div class="form-actions">
+          <button type="submit" class="btn btn-primary">Enregistrer le journal</button>
+          <button type="button" (click)="showLogForm = false" class="btn btn-secondary">Annuler</button>
+        </div>
+      </form>
+    </div>
+
+    <!-- FORMULAIRE MODIFICATION JOURNAL -->
+    <div *ngIf="showEditLogForm" class="form-card form-card-edit">
+      <h3>Modifier le journal</h3>
+      <form (ngSubmit)="saveEditLog()">
+        <div class="form-row">
+          <div class="form-group">
+            <label>Heures de sommeil</label>
+            <input type="number" [(ngModel)]="editLogForm.sleepHours" name="editSleep" min="0" max="24" step="0.5">
+          </div>
+          <div class="form-group">
+            <label>FC au repos</label>
+            <input type="number" [(ngModel)]="editLogForm.restingHeartRate" name="editHR" min="30" max="200">
+          </div>
+        </div>
+        <div class="form-row">
+          <div class="form-group">
+            <label>Niveau de stress (1-10)</label>
+            <input type="number" [(ngModel)]="editLogForm.stressLevel" name="editStress" min="1" max="10">
+          </div>
+          <div class="form-group">
+            <label>Niveau de fatigue (1-10)</label>
+            <input type="number" [(ngModel)]="editLogForm.fatigueLevel" name="editFatigue" min="1" max="10">
+          </div>
+        </div>
+        <div class="form-group checkbox-group">
+          <label>
+            <input type="checkbox" [(ngModel)]="editLogForm.stretchingDone" name="editStretching">
+            Étirements effectués
+          </label>
+        </div>
+        <div class="form-group">
+          <label>Notes</label>
+          <textarea [(ngModel)]="editLogForm.notes" name="editLogNotes" rows="2"></textarea>
+        </div>
+        <div class="form-actions">
+          <button type="submit" class="btn btn-primary">Mettre à jour</button>
+          <button type="button" (click)="cancelEditLog()" class="btn btn-secondary">Annuler</button>
+        </div>
+      </form>
+    </div>
+
+    <div *ngIf="loading" class="spinner">Chargement...</div>
+    <div *ngIf="!loading">
+      <div *ngIf="logs.length === 0" class="empty-state">Aucun journal de récupération. Commencez à suivre votre récupération !</div>
+      <div *ngFor="let log of logs" class="card">
+        <div class="card-header">
+          <h3>{{ log.logDate | date:'dd/MM/yyyy' }}</h3>
+          <div class="card-badges">
+            <span class="badge">Sommeil : {{ log.sleepHours }}h</span>
+            <span class="badge">Stress : {{ log.stressLevel }}/10</span>
+          </div>
+        </div>
+        <div class="card-body recovery-grid">
+          <div><span>FC repos</span><strong>{{ log.restingHeartRate }} bpm</strong></div>
+          <div><span>Fatigue</span><strong>{{ log.fatigueLevel }}/10</strong></div>
+          <div *ngIf="log.hydrationLiters"><span>Hydratation</span><strong>{{ log.hydrationLiters }} L</strong></div>
+          <div><span>Étirements</span><strong>{{ log.stretchingDone ? '✓ Oui' : '✗ Non' }}</strong></div>
+        </div>
+        <p *ngIf="log.notes" class="card-notes">{{ log.notes }}</p>
+        <div class="card-actions">
+          <button (click)="openEditLog(log)" class="btn btn-small btn-secondary">Modifier</button>
+        </div>
+      </div>
+    </div>
+  </div>
+
+  <!-- ===== ONGLET BLESSURES ===== -->
+  <div *ngIf="activeTab === 'injuries'">
+    <div class="page-header">
+      <h2>Blessures</h2>
+      <button (click)="showInjuryForm = !showInjuryForm" class="btn btn-primary">
+        {{ showInjuryForm ? 'Annuler' : '+ Signaler une blessure' }}
+      </button>
+    </div>
+
+    <!-- FORMULAIRE AJOUT BLESSURE -->
+    <div *ngIf="showInjuryForm" class="form-card">
+      <h3>Signaler une blessure</h3>
+      <form (ngSubmit)="addInjury()">
+        <div class="form-row">
+          <div class="form-group">
+            <label>Partie du corps *</label>
+            <input [(ngModel)]="injuryForm.bodyPart" name="bodyPart" placeholder="ex. Genou droit" required>
+          </div>
+          <div class="form-group">
+            <label>Gravité *</label>
+            <select [(ngModel)]="injuryForm.severity" name="severity" required>
+              <option *ngFor="let s of severities" [value]="s">{{ s }}</option>
+            </select>
+          </div>
+        </div>
+        <div class="form-group">
+          <label>Description *</label>
+          <textarea [(ngModel)]="injuryForm.description" name="description" rows="2" placeholder="Décrivez la blessure..." required></textarea>
+        </div>
+        <div class="form-row">
+          <div class="form-group">
+            <label>Date de la blessure *</label>
+            <input type="date" [(ngModel)]="injuryForm.injuryDate" name="injuryDate" required>
+          </div>
+          <div class="form-group">
+            <label>Traitement</label>
+            <input [(ngModel)]="injuryForm.treatment" name="treatment" placeholder="ex. Glace & repos">
+          </div>
+        </div>
+        <div class="form-actions">
+          <button type="submit" class="btn btn-primary">Enregistrer la blessure</button>
+          <button type="button" (click)="showInjuryForm = false" class="btn btn-secondary">Annuler</button>
+        </div>
+      </form>
+    </div>
+
+    <div *ngIf="injuries.length === 0" class="empty-state">Aucune blessure enregistrée. Restez en bonne santé !</div>
+    <div *ngFor="let injury of injuries" class="card">
+      <div class="card-header">
+        <h3>{{ injury.bodyPart }}</h3>
+        <span class="severity-badge" [ngClass]="'severity-' + (injury.severity || '').toLowerCase()">
+          {{ injury.severity }}
+        </span>
+      </div>
+      <div class="card-body">
+        <p><strong>Description :</strong> {{ injury.description }}</p>
+        <p><strong>Date :</strong> {{ injury.injuryDate | date:'dd/MM/yyyy' }}</p>
+        <p *ngIf="injury.treatment"><strong>Traitement :</strong> {{ injury.treatment }}</p>
+        <p><strong>Statut :</strong>
+          <span [ngClass]="!injury.resolved ? 'status-active' : 'status-resolved'">{{ injury.resolved ? 'RÉSOLUE' : 'ACTIVE' }}</span>
+        </p>
+      </div>
+      <div class="card-actions">
+        <button *ngIf="!injury.resolved" (click)="resolveInjury(injury.id)" class="btn btn-small btn-success">
+          Marquer comme résolue
+        </button>
+      </div>
+    </div>
+  </div>
+</div>

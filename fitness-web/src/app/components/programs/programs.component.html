@@ -1,0 +1,106 @@
+<div class="page-container">
+  <h1>Programmes d'entraînement</h1>
+  <div *ngIf="error" class="alert alert-error">{{ error }}</div>
+
+  <div class="tabs">
+    <button [class.active]="activeTab === 'available'" (click)="activeTab = 'available'" class="tab-btn">Programmes disponibles</button>
+    <button [class.active]="activeTab === 'mine'" (click)="activeTab = 'mine'" class="tab-btn">
+      Mes programmes
+      <span *ngIf="myPrograms.length > 0" class="badge-count">{{ myPrograms.length }}</span>
+    </button>
+  </div>
+
+  <!-- ===== PROGRAMMES DISPONIBLES ===== -->
+  <div *ngIf="activeTab === 'available'">
+    <!-- FILTRE -->
+    <div class="filter-bar">
+      <div class="filter-row">
+        <div class="form-group">
+          <label>Filtrer par type</label>
+          <select [(ngModel)]="filterType" name="filterType">
+            <option value="">Tous les types</option>
+            <option *ngFor="let t of programTypes" [value]="t">{{ t }}</option>
+          </select>
+        </div>
+        <div class="filter-actions">
+          <button (click)="applyFilter()" class="btn btn-secondary">Appliquer</button>
+          <button (click)="clearFilter()" class="btn btn-outline">Réinitialiser</button>
+        </div>
+      </div>
+    </div>
+
+    <div *ngIf="loading" class="spinner">Chargement des programmes...</div>
+    <div *ngIf="!loading">
+      <div *ngIf="programs.length === 0" class="empty-state">Aucun programme disponible.</div>
+      <div class="programs-grid">
+        <div *ngFor="let program of programs" class="program-card" [class.enrolled]="isEnrolled(program.id)">
+          <div class="program-card-header">
+            <h3>{{ program.name }}</h3>
+            <div class="program-badges">
+              <span class="badge badge-type">{{ program.type }}</span>
+              <span class="badge badge-difficulty">{{ program.difficultyLevel }}</span>
+            </div>
+          </div>
+          <p class="program-desc">{{ program.description }}</p>
+          <div class="program-meta">
+            <span>⏱ {{ program.durationWeeks }} semaines</span>
+            <span>📅 {{ program.sessionsPerWeek }} séances/semaine</span>
+          </div>
+          <button
+            (click)="enrollProgram(program.id)"
+            [disabled]="isEnrolled(program.id)"
+            class="btn btn-primary btn-full">
+            {{ isEnrolled(program.id) ? '✓ Inscrit' : "S'inscrire" }}
+          </button>
+        </div>
+      </div>
+    </div>
+  </div>
+
+  <!-- ===== MES PROGRAMMES ===== -->
+  <div *ngIf="activeTab === 'mine'">
+    <!-- FORMULAIRE MISE À JOUR PROGRESSION -->
+    <div *ngIf="showProgressForm" class="form-card form-card-edit">
+      <h3>Mettre à jour la progression</h3>
+      <form (ngSubmit)="saveProgress()">
+        <div class="form-row">
+          <div class="form-group">
+            <label>Semaine actuelle</label>
+            <input type="number" [(ngModel)]="progressForm.currentWeek" name="currentWeek" min="1">
+          </div>
+          <div class="form-group">
+            <label>Jour actuel</label>
+            <input type="number" [(ngModel)]="progressForm.currentDay" name="currentDay" min="1" max="7">
+          </div>
+        </div>
+        <div class="form-group">
+          <label>Notes / Personnalisations</label>
+          <textarea [(ngModel)]="progressForm.customizations" name="customizations" rows="2"
+            placeholder="ex. Difficulté augmentée..."></textarea>
+        </div>
+        <div class="form-actions">
+          <button type="submit" class="btn btn-primary">Enregistrer la progression</button>
+          <button type="button" (click)="cancelProgress()" class="btn btn-secondary">Annuler</button>
+        </div>
+      </form>
+    </div>
+
+    <div *ngIf="myPrograms.length === 0" class="empty-state">
+      Aucun programme en cours. Parcourez les programmes disponibles pour commencer !
+    </div>
+    <div class="programs-grid">
+      <div *ngFor="let up of myPrograms" class="program-card enrolled">
+        <div class="program-card-header">
+          <h3>{{ getProgramName(up) }}</h3>
+          <span class="badge" [ngClass]="up.active ? 'status-active' : 'status-inactive'">{{ up.active ? 'ACTIF' : 'INACTIF' }}</span>
+        </div>
+        <div class="program-meta">
+          <span *ngIf="up.currentWeek">📅 Semaine {{ up.currentWeek }}, Jour {{ up.currentDay }}</span>
+          <span>Débuté le : {{ up.startDate | date:'dd/MM/yyyy' }}</span>
+        </div>
+        <p *ngIf="up.customizations" class="program-notes">{{ up.customizations }}</p>
+        <button (click)="openProgress(up)" class="btn btn-secondary btn-full">Mettre à jour la progression</button>
+      </div>
+    </div>
+  </div>
+</div>

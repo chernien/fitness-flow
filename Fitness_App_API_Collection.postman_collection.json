@@ -1,0 +1,1286 @@
+{
+  "info": {
+    "_postman_id": "fitness-app-api",
+    "name": "Fitness App API",
+    "description": "Collection complète des API de l'application Fitness",
+    "schema": "https://schema.getpostman.com/json/collection/v2.1.0/collection.json"
+  },
+  "variable": [
+    {
+      "key": "base_url",
+      "value": "http://localhost:8080",
+      "type": "string"
+    },
+    {
+      "key": "token",
+      "value": "",
+      "type": "string"
+    }
+  ],
+  "item": [
+    {
+      "name": "1. AUTHENTIFICATION",
+      "item": [
+        {
+          "name": "Register - Créer un compte",
+          "request": {
+            "method": "POST",
+            "header": [
+              {
+                "key": "Content-Type",
+                "value": "application/json"
+              }
+            ],
+            "body": {
+              "mode": "raw",
+              "raw": "{\n  \"email\": \"user@example.com\",\n  \"password\": \"Password123!\",\n  \"firstName\": \"Ahmed\",\n  \"lastName\": \"Ben Ali\",\n  \"dateOfBirth\": \"1990-05-15\",\n  \"gender\": \"MALE\",\n  \"weight\": 75.5,\n  \"height\": 180.0\n}"
+            },
+            "url": {
+              "raw": "{{base_url}}/api/auth/register",
+              "host": ["{{base_url}}"],
+              "path": ["api", "auth", "register"]
+            }
+          }
+        },
+        {
+          "name": "Login - Se connecter",
+          "request": {
+            "method": "POST",
+            "header": [
+              {
+                "key": "Content-Type",
+                "value": "application/json"
+              }
+            ],
+            "body": {
+              "mode": "raw",
+              "raw": "{\n  \"email\": \"user@example.com\",\n  \"password\": \"Password123!\"\n}"
+            },
+            "url": {
+              "raw": "{{base_url}}/api/auth/login",
+              "host": ["{{base_url}}"],
+              "path": ["api", "auth", "login"]
+            }
+          }
+        }
+      ]
+    },
+    {
+      "name": "2. PROFIL UTILISATEUR",
+      "item": [
+        {
+          "name": "Get My Profile - Mon profil",
+          "request": {
+            "method": "GET",
+            "header": [
+              {
+                "key": "Authorization",
+                "value": "Bearer {{token}}"
+              }
+            ],
+            "url": {
+              "raw": "{{base_url}}/api/users/me",
+              "host": ["{{base_url}}"],
+              "path": ["api", "users", "me"]
+            }
+          }
+        },
+        {
+          "name": "Update Profile - Mettre à jour mon profil",
+          "request": {
+            "method": "PUT",
+            "header": [
+              {
+                "key": "Authorization",
+                "value": "Bearer {{token}}"
+              },
+              {
+                "key": "Content-Type",
+                "value": "application/json"
+              }
+            ],
+            "body": {
+              "mode": "raw",
+              "raw": "{\n  \"firstName\": \"Ahmed\",\n  \"lastName\": \"Ben Ali\",\n  \"dateOfBirth\": \"1990-05-15\",\n  \"gender\": \"MALE\",\n  \"weight\": 72.5,\n  \"height\": 180.0,\n  \"profilePicture\": \"https://example.com/photo.jpg\"\n}"
+            },
+            "url": {
+              "raw": "{{base_url}}/api/users/me",
+              "host": ["{{base_url}}"],
+              "path": ["api", "users", "me"]
+            }
+          }
+        },
+        {
+          "name": "Change Password - Changer le mot de passe",
+          "request": {
+            "method": "PUT",
+            "header": [
+              {
+                "key": "Authorization",
+                "value": "Bearer {{token}}"
+              },
+              {
+                "key": "Content-Type",
+                "value": "application/json"
+              }
+            ],
+            "body": {
+              "mode": "raw",
+              "raw": "{\n  \"currentPassword\": \"Password123!\",\n  \"newPassword\": \"NewPassword456!\"\n}"
+            },
+            "url": {
+              "raw": "{{base_url}}/api/users/me/password",
+              "host": ["{{base_url}}"],
+              "path": ["api", "users", "me", "password"]
+            }
+          }
+        },
+        {
+          "name": "Delete Account - Supprimer mon compte",
+          "request": {
+            "method": "DELETE",
+            "header": [
+              {
+                "key": "Authorization",
+                "value": "Bearer {{token}}"
+              }
+            ],
+            "url": {
+              "raw": "{{base_url}}/api/users/me",
+              "host": ["{{base_url}}"],
+              "path": ["api", "users", "me"]
+            }
+          }
+        }
+      ]
+    },
+    {
+      "name": "3. ACTIVITÉS SPORTIVES",
+      "item": [
+        {
+          "name": "Create Activity - Enregistrer une activité",
+          "request": {
+            "method": "POST",
+            "header": [
+              {
+                "key": "Authorization",
+                "value": "Bearer {{token}}"
+              },
+              {
+                "key": "Content-Type",
+                "value": "application/json"
+              }
+            ],
+            "body": {
+              "mode": "raw",
+              "raw": "{\n  \"type\": \"RUNNING\",\n  \"durationMinutes\": 45,\n  \"distanceKm\": 8.5,\n  \"caloriesBurned\": 450,\n  \"averageSpeedKmh\": 11.3,\n  \"averageHeartRate\": 145,\n  \"averageCadence\": 170,\n  \"notes\": \"Bonne séance de course le matin\",\n  \"activityDate\": \"2026-04-16T08:00:00\",\n  \"fromSensor\": false\n}"
+            },
+            "url": {
+              "raw": "{{base_url}}/api/activities",
+              "host": ["{{base_url}}"],
+              "path": ["api", "activities"]
+            }
+          }
+        },
+        {
+          "name": "Get All Activities - Toutes les activités",
+          "request": {
+            "method": "GET",
+            "header": [
+              {
+                "key": "Authorization",
+                "value": "Bearer {{token}}"
+              }
+            ],
+            "url": {
+              "raw": "{{base_url}}/api/activities",
+              "host": ["{{base_url}}"],
+              "path": ["api", "activities"]
+            }
+          }
+        },
+        {
+          "name": "Get Activities by Type - Activités par type",
+          "request": {
+            "method": "GET",
+            "header": [
+              {
+                "key": "Authorization",
+                "value": "Bearer {{token}}"
+              }
+            ],
+            "url": {
+              "raw": "{{base_url}}/api/activities?type=RUNNING",
+              "host": ["{{base_url}}"],
+              "path": ["api", "activities"],
+              "query": [
+                {
+                  "key": "type",
+                  "value": "RUNNING"
+                }
+              ]
+            }
+          }
+        },
+        {
+          "name": "Get Activities by Period - Activités par période",
+          "request": {
+            "method": "GET",
+            "header": [
+              {
+                "key": "Authorization",
+                "value": "Bearer {{token}}"
+              }
+            ],
+            "url": {
+              "raw": "{{base_url}}/api/activities?from=2026-04-01T00:00:00&to=2026-04-30T23:59:59",
+              "host": ["{{base_url}}"],
+              "path": ["api", "activities"],
+              "query": [
+                {
+                  "key": "from",
+                  "value": "2026-04-01T00:00:00"
+                },
+                {
+                  "key": "to",
+                  "value": "2026-04-30T23:59:59"
+                }
+              ]
+            }
+          }
+        },
+        {
+          "name": "Get Activity by ID - Détail d'une activité",
+          "request": {
+            "method": "GET",
+            "header": [
+              {
+                "key": "Authorization",
+                "value": "Bearer {{token}}"
+              }
+            ],
+            "url": {
+              "raw": "{{base_url}}/api/activities/1",
+              "host": ["{{base_url}}"],
+              "path": ["api", "activities", "1"]
+            }
+          }
+        },
+        {
+          "name": "Update Activity - Modifier une activité",
+          "request": {
+            "method": "PUT",
+            "header": [
+              {
+                "key": "Authorization",
+                "value": "Bearer {{token}}"
+              },
+              {
+                "key": "Content-Type",
+                "value": "application/json"
+              }
+            ],
+            "body": {
+              "mode": "raw",
+              "raw": "{\n  \"type\": \"RUNNING\",\n  \"durationMinutes\": 50,\n  \"distanceKm\": 9.0,\n  \"caloriesBurned\": 500,\n  \"averageSpeedKmh\": 10.8,\n  \"notes\": \"Activité mise à jour\"\n}"
+            },
+            "url": {
+              "raw": "{{base_url}}/api/activities/1",
+              "host": ["{{base_url}}"],
+              "path": ["api", "activities", "1"]
+            }
+          }
+        },
+        {
+          "name": "Delete Activity - Supprimer une activité",
+          "request": {
+            "method": "DELETE",
+            "header": [
+              {
+                "key": "Authorization",
+                "value": "Bearer {{token}}"
+              }
+            ],
+            "url": {
+              "raw": "{{base_url}}/api/activities/1",
+              "host": ["{{base_url}}"],
+              "path": ["api", "activities", "1"]
+            }
+          }
+        }
+      ]
+    },
+    {
+      "name": "4. ANALYTICS & PERFORMANCE",
+      "item": [
+        {
+          "name": "Get Performance Stats - Weekly",
+          "request": {
+            "method": "GET",
+            "header": [
+              {
+                "key": "Authorization",
+                "value": "Bearer {{token}}"
+              }
+            ],
+            "url": {
+              "raw": "{{base_url}}/api/analytics/performance?period=week",
+              "host": ["{{base_url}}"],
+              "path": ["api", "analytics", "performance"],
+              "query": [
+                {
+                  "key": "period",
+                  "value": "week"
+                }
+              ]
+            }
+          }
+        },
+        {
+          "name": "Get Performance Stats - Monthly",
+          "request": {
+            "method": "GET",
+            "header": [
+              {
+                "key": "Authorization",
+                "value": "Bearer {{token}}"
+              }
+            ],
+            "url": {
+              "raw": "{{base_url}}/api/analytics/performance?period=month",
+              "host": ["{{base_url}}"],
+              "path": ["api", "analytics", "performance"],
+              "query": [
+                {
+                  "key": "period",
+                  "value": "month"
+                }
+              ]
+            }
+          }
+        },
+        {
+          "name": "Get Performance Stats - Yearly",
+          "request": {
+            "method": "GET",
+            "header": [
+              {
+                "key": "Authorization",
+                "value": "Bearer {{token}}"
+              }
+            ],
+            "url": {
+              "raw": "{{base_url}}/api/analytics/performance?period=year",
+              "host": ["{{base_url}}"],
+              "path": ["api", "analytics", "performance"],
+              "query": [
+                {
+                  "key": "period",
+                  "value": "year"
+                }
+              ]
+            }
+          }
+        },
+        {
+          "name": "Compare Performance - 2 Périodes",
+          "request": {
+            "method": "GET",
+            "header": [
+              {
+                "key": "Authorization",
+                "value": "Bearer {{token}}"
+              }
+            ],
+            "url": {
+              "raw": "{{base_url}}/api/analytics/compare?period1=week&period2=month",
+              "host": ["{{base_url}}"],
+              "path": ["api", "analytics", "compare"],
+              "query": [
+                {
+                  "key": "period1",
+                  "value": "week"
+                },
+                {
+                  "key": "period2",
+                  "value": "month"
+                }
+              ]
+            }
+          }
+        }
+      ]
+    },
+    {
+      "name": "5. OBJECTIFS",
+      "item": [
+        {
+          "name": "Create Goal - Créer un objectif",
+          "request": {
+            "method": "POST",
+            "header": [
+              {
+                "key": "Authorization",
+                "value": "Bearer {{token}}"
+              },
+              {
+                "key": "Content-Type",
+                "value": "application/json"
+              }
+            ],
+            "body": {
+              "mode": "raw",
+              "raw": "{\n  \"type\": \"WEIGHT_LOSS\",\n  \"title\": \"Perdre 10kg\",\n  \"description\": \"Objectif de perte de poids pour l'été\",\n  \"targetValue\": 10,\n  \"unit\": \"kg\",\n  \"startDate\": \"2026-04-16\",\n  \"endDate\": \"2026-08-16\"\n}"
+            },
+            "url": {
+              "raw": "{{base_url}}/api/goals",
+              "host": ["{{base_url}}"],
+              "path": ["api", "goals"]
+            }
+          }
+        },
+        {
+          "name": "Get All Goals - Tous les objectifs",
+          "request": {
+            "method": "GET",
+            "header": [
+              {
+                "key": "Authorization",
+                "value": "Bearer {{token}}"
+              }
+            ],
+            "url": {
+              "raw": "{{base_url}}/api/goals",
+              "host": ["{{base_url}}"],
+              "path": ["api", "goals"]
+            }
+          }
+        },
+        {
+          "name": "Get Goal by ID - Détail d'un objectif",
+          "request": {
+            "method": "GET",
+            "header": [
+              {
+                "key": "Authorization",
+                "value": "Bearer {{token}}"
+              }
+            ],
+            "url": {
+              "raw": "{{base_url}}/api/goals/1",
+              "host": ["{{base_url}}"],
+              "path": ["api", "goals", "1"]
+            }
+          }
+        },
+        {
+          "name": "Update Goal - Modifier un objectif",
+          "request": {
+            "method": "PUT",
+            "header": [
+              {
+                "key": "Authorization",
+                "value": "Bearer {{token}}"
+              },
+              {
+                "key": "Content-Type",
+                "value": "application/json"
+              }
+            ],
+            "body": {
+              "mode": "raw",
+              "raw": "{\n  \"type\": \"WEIGHT_LOSS\",\n  \"title\": \"Perdre 12kg\",\n  \"description\": \"Nouvel objectif ajusté\",\n  \"targetValue\": 12,\n  \"unit\": \"kg\",\n  \"endDate\": \"2026-09-16\"\n}"
+            },
+            "url": {
+              "raw": "{{base_url}}/api/goals/1",
+              "host": ["{{base_url}}"],
+              "path": ["api", "goals", "1"]
+            }
+          }
+        },
+        {
+          "name": "Update Goal Progress - Mettre à jour la progression",
+          "request": {
+            "method": "PATCH",
+            "header": [
+              {
+                "key": "Authorization",
+                "value": "Bearer {{token}}"
+              },
+              {
+                "key": "Content-Type",
+                "value": "application/json"
+              }
+            ],
+            "body": {
+              "mode": "raw",
+              "raw": "{\n  \"value\": 5.5\n}"
+            },
+            "url": {
+              "raw": "{{base_url}}/api/goals/1/progress",
+              "host": ["{{base_url}}"],
+              "path": ["api", "goals", "1", "progress"]
+            }
+          }
+        },
+        {
+          "name": "Delete Goal - Supprimer un objectif",
+          "request": {
+            "method": "DELETE",
+            "header": [
+              {
+                "key": "Authorization",
+                "value": "Bearer {{token}}"
+              }
+            ],
+            "url": {
+              "raw": "{{base_url}}/api/goals/1",
+              "host": ["{{base_url}}"],
+              "path": ["api", "goals", "1"]
+            }
+          }
+        }
+      ]
+    },
+    {
+      "name": "6. PROGRAMMES D'ENTRAÎNEMENT",
+      "item": [
+        {
+          "name": "Get All Programs - Tous les programmes",
+          "request": {
+            "method": "GET",
+            "header": [],
+            "url": {
+              "raw": "{{base_url}}/api/programs",
+              "host": ["{{base_url}}"],
+              "path": ["api", "programs"]
+            }
+          }
+        },
+        {
+          "name": "Get Programs by Type",
+          "request": {
+            "method": "GET",
+            "header": [],
+            "url": {
+              "raw": "{{base_url}}/api/programs?type=WEIGHT_LOSS",
+              "host": ["{{base_url}}"],
+              "path": ["api", "programs"],
+              "query": [
+                {
+                  "key": "type",
+                  "value": "WEIGHT_LOSS"
+                }
+              ]
+            }
+          }
+        },
+        {
+          "name": "Get Program by ID - Détail d'un programme",
+          "request": {
+            "method": "GET",
+            "header": [],
+            "url": {
+              "raw": "{{base_url}}/api/programs/1",
+              "host": ["{{base_url}}"],
+              "path": ["api", "programs", "1"]
+            }
+          }
+        },
+        {
+          "name": "Enroll in Program - S'inscrire à un programme",
+          "request": {
+            "method": "POST",
+            "header": [
+              {
+                "key": "Authorization",
+                "value": "Bearer {{token}}"
+              }
+            ],
+            "url": {
+              "raw": "{{base_url}}/api/programs/1/enroll",
+              "host": ["{{base_url}}"],
+              "path": ["api", "programs", "1", "enroll"]
+            }
+          }
+        },
+        {
+          "name": "Get My Programs - Mes programmes",
+          "request": {
+            "method": "GET",
+            "header": [
+              {
+                "key": "Authorization",
+                "value": "Bearer {{token}}"
+              }
+            ],
+            "url": {
+              "raw": "{{base_url}}/api/programs/my",
+              "host": ["{{base_url}}"],
+              "path": ["api", "programs", "my"]
+            }
+          }
+        },
+        {
+          "name": "Update Program Progress - Avancer dans le programme",
+          "request": {
+            "method": "PATCH",
+            "header": [
+              {
+                "key": "Authorization",
+                "value": "Bearer {{token}}"
+              },
+              {
+                "key": "Content-Type",
+                "value": "application/json"
+              }
+            ],
+            "body": {
+              "mode": "raw",
+              "raw": "{\n  \"currentWeek\": 2,\n  \"currentDay\": 3,\n  \"customizations\": \"J'ai augmenté la difficulté\"\n}"
+            },
+            "url": {
+              "raw": "{{base_url}}/api/programs/my/1",
+              "host": ["{{base_url}}"],
+              "path": ["api", "programs", "my", "1"]
+            }
+          }
+        }
+      ]
+    },
+    {
+      "name": "7. NUTRITION",
+      "item": [
+        {
+          "name": "Create Meal - Enregistrer un repas",
+          "request": {
+            "method": "POST",
+            "header": [
+              {
+                "key": "Authorization",
+                "value": "Bearer {{token}}"
+              },
+              {
+                "key": "Content-Type",
+                "value": "application/json"
+              }
+            ],
+            "body": {
+              "mode": "raw",
+              "raw": "{\n  \"mealType\": \"BREAKFAST\",\n  \"mealDate\": \"2026-04-16\",\n  \"name\": \"Petit déjeuner copieux\",\n  \"totalCalories\": 450,\n  \"totalProteins\": 25,\n  \"totalCarbs\": 60,\n  \"totalFats\": 12,\n  \"notes\": \"Oeufs, pain complet, jus d'orange\",\n  \"items\": [\n    {\n      \"foodItemId\": 1,\n      \"quantityGrams\": 100\n    },\n    {\n      \"foodItemId\": 2,\n      \"quantityGrams\": 50\n    }\n  ]\n}"
+            },
+            "url": {
+              "raw": "{{base_url}}/api/nutrition/meals",
+              "host": ["{{base_url}}"],
+              "path": ["api", "nutrition", "meals"]
+            }
+          }
+        },
+        {
+          "name": "Get Meals Today - Repas d'aujourd'hui",
+          "request": {
+            "method": "GET",
+            "header": [
+              {
+                "key": "Authorization",
+                "value": "Bearer {{token}}"
+              }
+            ],
+            "url": {
+              "raw": "{{base_url}}/api/nutrition/meals",
+              "host": ["{{base_url}}"],
+              "path": ["api", "nutrition", "meals"]
+            }
+          }
+        },
+        {
+          "name": "Get Meals by Date",
+          "request": {
+            "method": "GET",
+            "header": [
+              {
+                "key": "Authorization",
+                "value": "Bearer {{token}}"
+              }
+            ],
+            "url": {
+              "raw": "{{base_url}}/api/nutrition/meals?date=2026-04-16",
+              "host": ["{{base_url}}"],
+              "path": ["api", "nutrition", "meals"],
+              "query": [
+                {
+                  "key": "date",
+                  "value": "2026-04-16"
+                }
+              ]
+            }
+          }
+        },
+        {
+          "name": "Get Meals History - Historique",
+          "request": {
+            "method": "GET",
+            "header": [
+              {
+                "key": "Authorization",
+                "value": "Bearer {{token}}"
+              }
+            ],
+            "url": {
+              "raw": "{{base_url}}/api/nutrition/meals/history?from=2026-04-01&to=2026-04-30",
+              "host": ["{{base_url}}"],
+              "path": ["api", "nutrition", "meals", "history"],
+              "query": [
+                {
+                  "key": "from",
+                  "value": "2026-04-01"
+                },
+                {
+                  "key": "to",
+                  "value": "2026-04-30"
+                }
+              ]
+            }
+          }
+        },
+        {
+          "name": "Get Nutrition Summary - Résumé du jour",
+          "request": {
+            "method": "GET",
+            "header": [
+              {
+                "key": "Authorization",
+                "value": "Bearer {{token}}"
+              }
+            ],
+            "url": {
+              "raw": "{{base_url}}/api/nutrition/summary?date=2026-04-16",
+              "host": ["{{base_url}}"],
+              "path": ["api", "nutrition", "summary"],
+              "query": [
+                {
+                  "key": "date",
+                  "value": "2026-04-16"
+                }
+              ]
+            }
+          }
+        },
+        {
+          "name": "Search Food Items - Rechercher des aliments",
+          "request": {
+            "method": "GET",
+            "header": [],
+            "url": {
+              "raw": "{{base_url}}/api/nutrition/food-items?name=pomme",
+              "host": ["{{base_url}}"],
+              "path": ["api", "nutrition", "food-items"],
+              "query": [
+                {
+                  "key": "name",
+                  "value": "pomme"
+                }
+              ]
+            }
+          }
+        },
+        {
+          "name": "Delete Meal - Supprimer un repas",
+          "request": {
+            "method": "DELETE",
+            "header": [
+              {
+                "key": "Authorization",
+                "value": "Bearer {{token}}"
+              }
+            ],
+            "url": {
+              "raw": "{{base_url}}/api/nutrition/meals/1",
+              "host": ["{{base_url}}"],
+              "path": ["api", "nutrition", "meals", "1"]
+            }
+          }
+        }
+      ]
+    },
+    {
+      "name": "8. RÉCUPÉRATION & BLESSURES",
+      "item": [
+        {
+          "name": "Create Recovery Log - Enregistrer la récupération",
+          "request": {
+            "method": "POST",
+            "header": [
+              {
+                "key": "Authorization",
+                "value": "Bearer {{token}}"
+              },
+              {
+                "key": "Content-Type",
+                "value": "application/json"
+              }
+            ],
+            "body": {
+              "mode": "raw",
+              "raw": "{\n  \"logDate\": \"2026-04-16\",\n  \"sleepHours\": 7.5,\n  \"restingHeartRate\": 60,\n  \"stressLevel\": 4,\n  \"fatigueLevel\": 3,\n  \"hydrationLiters\": 2.5,\n  \"stretchingDone\": true,\n  \"notes\": \"Bon repos, bien hydraté\"\n}"
+            },
+            "url": {
+              "raw": "{{base_url}}/api/recovery/logs",
+              "host": ["{{base_url}}"],
+              "path": ["api", "recovery", "logs"]
+            }
+          }
+        },
+        {
+          "name": "Get Recovery Logs - Historique récupération",
+          "request": {
+            "method": "GET",
+            "header": [
+              {
+                "key": "Authorization",
+                "value": "Bearer {{token}}"
+              }
+            ],
+            "url": {
+              "raw": "{{base_url}}/api/recovery/logs",
+              "host": ["{{base_url}}"],
+              "path": ["api", "recovery", "logs"]
+            }
+          }
+        },
+        {
+          "name": "Update Recovery Log - Modifier log récupération",
+          "request": {
+            "method": "PUT",
+            "header": [
+              {
+                "key": "Authorization",
+                "value": "Bearer {{token}}"
+              },
+              {
+                "key": "Content-Type",
+                "value": "application/json"
+              }
+            ],
+            "body": {
+              "mode": "raw",
+              "raw": "{\n  \"sleepHours\": 8.0,\n  \"restingHeartRate\": 58,\n  \"stressLevel\": 3,\n  \"fatigueLevel\": 2\n}"
+            },
+            "url": {
+              "raw": "{{base_url}}/api/recovery/logs/1",
+              "host": ["{{base_url}}"],
+              "path": ["api", "recovery", "logs", "1"]
+            }
+          }
+        },
+        {
+          "name": "Create Injury - Enregistrer une blessure",
+          "request": {
+            "method": "POST",
+            "header": [
+              {
+                "key": "Authorization",
+                "value": "Bearer {{token}}"
+              },
+              {
+                "key": "Content-Type",
+                "value": "application/json"
+              }
+            ],
+            "body": {
+              "mode": "raw",
+              "raw": "{\n  \"bodyPart\": \"Genou droit\",\n  \"description\": \"Légère douleur au genou après la course\",\n  \"severity\": \"MILD\",\n  \"injuryDate\": \"2026-04-15\",\n  \"treatment\": \"Glaçage et repos\"\n}"
+            },
+            "url": {
+              "raw": "{{base_url}}/api/recovery/injuries",
+              "host": ["{{base_url}}"],
+              "path": ["api", "recovery", "injuries"]
+            }
+          }
+        },
+        {
+          "name": "Get Injuries - Toutes les blessures",
+          "request": {
+            "method": "GET",
+            "header": [
+              {
+                "key": "Authorization",
+                "value": "Bearer {{token}}"
+              }
+            ],
+            "url": {
+              "raw": "{{base_url}}/api/recovery/injuries",
+              "host": ["{{base_url}}"],
+              "path": ["api", "recovery", "injuries"]
+            }
+          }
+        },
+        {
+          "name": "Resolve Injury - Marquer comme guérie",
+          "request": {
+            "method": "PATCH",
+            "header": [
+              {
+                "key": "Authorization",
+                "value": "Bearer {{token}}"
+              }
+            ],
+            "url": {
+              "raw": "{{base_url}}/api/recovery/injuries/1/resolve",
+              "host": ["{{base_url}}"],
+              "path": ["api", "recovery", "injuries", "1", "resolve"]
+            }
+          }
+        }
+      ]
+    },
+    {
+      "name": "9. COMMUNAUTÉ & DÉFIS",
+      "item": [
+        {
+          "name": "Create Challenge - Créer un défi",
+          "request": {
+            "method": "POST",
+            "header": [
+              {
+                "key": "Authorization",
+                "value": "Bearer {{token}}"
+              },
+              {
+                "key": "Content-Type",
+                "value": "application/json"
+              }
+            ],
+            "body": {
+              "mode": "raw",
+              "raw": "{\n  \"name\": \"Défi 50km en 1 semaine\",\n  \"description\": \"Courir ou marcher 50km en 7 jours\",\n  \"activityType\": \"RUNNING\",\n  \"targetValue\": 50,\n  \"unit\": \"km\",\n  \"startDate\": \"2026-04-16\",\n  \"endDate\": \"2026-04-23\"\n}"
+            },
+            "url": {
+              "raw": "{{base_url}}/api/community/challenges",
+              "host": ["{{base_url}}"],
+              "path": ["api", "community", "challenges"]
+            }
+          }
+        },
+        {
+          "name": "Get All Challenges - Tous les défis",
+          "request": {
+            "method": "GET",
+            "header": [],
+            "url": {
+              "raw": "{{base_url}}/api/community/challenges",
+              "host": ["{{base_url}}"],
+              "path": ["api", "community", "challenges"]
+            }
+          }
+        },
+        {
+          "name": "Get Active Challenges - Défis actifs",
+          "request": {
+            "method": "GET",
+            "header": [],
+            "url": {
+              "raw": "{{base_url}}/api/community/challenges/active",
+              "host": ["{{base_url}}"],
+              "path": ["api", "community", "challenges", "active"]
+            }
+          }
+        },
+        {
+          "name": "Join Challenge - Rejoindre un défi",
+          "request": {
+            "method": "POST",
+            "header": [
+              {
+                "key": "Authorization",
+                "value": "Bearer {{token}}"
+              }
+            ],
+            "url": {
+              "raw": "{{base_url}}/api/community/challenges/1/join",
+              "host": ["{{base_url}}"],
+              "path": ["api", "community", "challenges", "1", "join"]
+            }
+          }
+        },
+        {
+          "name": "Get Challenge Leaderboard - Classement",
+          "request": {
+            "method": "GET",
+            "header": [],
+            "url": {
+              "raw": "{{base_url}}/api/community/challenges/1/leaderboard",
+              "host": ["{{base_url}}"],
+              "path": ["api", "community", "challenges", "1", "leaderboard"]
+            }
+          }
+        },
+        {
+          "name": "Update Challenge Score - Mettre à jour son score",
+          "request": {
+            "method": "PATCH",
+            "header": [
+              {
+                "key": "Authorization",
+                "value": "Bearer {{token}}"
+              },
+              {
+                "key": "Content-Type",
+                "value": "application/json"
+              }
+            ],
+            "body": {
+              "mode": "raw",
+              "raw": "{\n  \"score\": 25.5\n}"
+            },
+            "url": {
+              "raw": "{{base_url}}/api/community/challenges/1/score",
+              "host": ["{{base_url}}"],
+              "path": ["api", "community", "challenges", "1", "score"]
+            }
+          }
+        },
+        {
+          "name": "Get All Badges - Tous les badges",
+          "request": {
+            "method": "GET",
+            "header": [],
+            "url": {
+              "raw": "{{base_url}}/api/community/badges",
+              "host": ["{{base_url}}"],
+              "path": ["api", "community", "badges"]
+            }
+          }
+        },
+        {
+          "name": "Get My Badges - Mes badges",
+          "request": {
+            "method": "GET",
+            "header": [
+              {
+                "key": "Authorization",
+                "value": "Bearer {{token}}"
+              }
+            ],
+            "url": {
+              "raw": "{{base_url}}/api/community/badges/me",
+              "host": ["{{base_url}}"],
+              "path": ["api", "community", "badges", "me"]
+            }
+          }
+        }
+      ]
+    },
+    {
+      "name": "10. NOTIFICATIONS",
+      "item": [
+        {
+          "name": "Get All Notifications - Toutes les notifications",
+          "request": {
+            "method": "GET",
+            "header": [
+              {
+                "key": "Authorization",
+                "value": "Bearer {{token}}"
+              }
+            ],
+            "url": {
+              "raw": "{{base_url}}/api/notifications",
+              "host": ["{{base_url}}"],
+              "path": ["api", "notifications"]
+            }
+          }
+        },
+        {
+          "name": "Get Unread Notifications - Notifications non lues",
+          "request": {
+            "method": "GET",
+            "header": [
+              {
+                "key": "Authorization",
+                "value": "Bearer {{token}}"
+              }
+            ],
+            "url": {
+              "raw": "{{base_url}}/api/notifications/unread",
+              "host": ["{{base_url}}"],
+              "path": ["api", "notifications", "unread"]
+            }
+          }
+        },
+        {
+          "name": "Count Unread - Nombre non lues",
+          "request": {
+            "method": "GET",
+            "header": [
+              {
+                "key": "Authorization",
+                "value": "Bearer {{token}}"
+              }
+            ],
+            "url": {
+              "raw": "{{base_url}}/api/notifications/count",
+              "host": ["{{base_url}}"],
+              "path": ["api", "notifications", "count"]
+            }
+          }
+        },
+        {
+          "name": "Mark as Read - Marquer comme lue",
+          "request": {
+            "method": "PATCH",
+            "header": [
+              {
+                "key": "Authorization",
+                "value": "Bearer {{token}}"
+              }
+            ],
+            "url": {
+              "raw": "{{base_url}}/api/notifications/1/read",
+              "host": ["{{base_url}}"],
+              "path": ["api", "notifications", "1", "read"]
+            }
+          }
+        },
+        {
+          "name": "Mark All as Read - Tout marquer comme lu",
+          "request": {
+            "method": "PATCH",
+            "header": [
+              {
+                "key": "Authorization",
+                "value": "Bearer {{token}}"
+              }
+            ],
+            "url": {
+              "raw": "{{base_url}}/api/notifications/read-all",
+              "host": ["{{base_url}}"],
+              "path": ["api", "notifications", "read-all"]
+            }
+          }
+        },
+        {
+          "name": "Schedule Notification - Programmer une notification",
+          "request": {
+            "method": "POST",
+            "header": [
+              {
+                "key": "Authorization",
+                "value": "Bearer {{token}}"
+              },
+              {
+                "key": "Content-Type",
+                "value": "application/json"
+              }
+            ],
+            "body": {
+              "mode": "raw",
+              "raw": "{\n  \"type\": \"WORKOUT\",\n  \"title\": \"Rappel d'entraînement\",\n  \"message\": \"N'oublie pas ta séance de course ce soir!\",\n  \"scheduledAt\": \"2026-04-16T18:00:00\"\n}"
+            },
+            "url": {
+              "raw": "{{base_url}}/api/notifications/schedule",
+              "host": ["{{base_url}}"],
+              "path": ["api", "notifications", "schedule"]
+            }
+          }
+        },
+        {
+          "name": "Delete Notification - Supprimer une notification",
+          "request": {
+            "method": "DELETE",
+            "header": [
+              {
+                "key": "Authorization",
+                "value": "Bearer {{token}}"
+              }
+            ],
+            "url": {
+              "raw": "{{base_url}}/api/notifications/1",
+              "host": ["{{base_url}}"],
+              "path": ["api", "notifications", "1"]
+            }
+          }
+        }
+      ]
+    },
+    {
+      "name": "11. RAPPORTS & EXPORT",
+      "item": [
+        {
+          "name": "Generate Weekly Report - Rapport hebdomadaire",
+          "request": {
+            "method": "POST",
+            "header": [
+              {
+                "key": "Authorization",
+                "value": "Bearer {{token}}"
+              }
+            ],
+            "url": {
+              "raw": "{{base_url}}/api/reports/weekly",
+              "host": ["{{base_url}}"],
+              "path": ["api", "reports", "weekly"]
+            }
+          }
+        },
+        {
+          "name": "Generate Monthly Report - Rapport mensuel",
+          "request": {
+            "method": "POST",
+            "header": [
+              {
+                "key": "Authorization",
+                "value": "Bearer {{token}}"
+              }
+            ],
+            "url": {
+              "raw": "{{base_url}}/api/reports/monthly",
+              "host": ["{{base_url}}"],
+              "path": ["api", "reports", "monthly"]
+            }
+          }
+        },
+        {
+          "name": "Get All Reports - Tous les rapports",
+          "request": {
+            "method": "GET",
+            "header": [
+              {
+                "key": "Authorization",
+                "value": "Bearer {{token}}"
+              }
+            ],
+            "url": {
+              "raw": "{{base_url}}/api/reports",
+              "host": ["{{base_url}}"],
+              "path": ["api", "reports"]
+            }
+          }
+        },
+        {
+          "name": "Export Reports to CSV - Exporter en CSV",
+          "request": {
+            "method": "GET",
+            "header": [
+              {
+                "key": "Authorization",
+                "value": "Bearer {{token}}"
+              }
+            ],
+            "url": {
+              "raw": "{{base_url}}/api/reports/export?format=csv",
+              "host": ["{{base_url}}"],
+              "path": ["api", "reports", "export"],
+              "query": [
+                {
+                  "key": "format",
+                  "value": "csv"
+                }
+              ]
+            }
+          }
+        }
+      ]
+    }
+  ]
+}

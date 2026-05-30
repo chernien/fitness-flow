@@ -1,0 +1,200 @@
+/* Styles spécifiques aux défis & badges — le reste hérite du design system global */
+
+.challenges-grid {
+  display: grid;
+  grid-template-columns: repeat(auto-fill, minmax(300px, 1fr));
+  gap: 1.25rem;
+}
+
+.challenge-card {
+  padding: 1.5rem;
+  display: flex;
+  flex-direction: column;
+  gap: 0.85rem;
+}
+
+.challenge-header {
+  display: flex;
+  justify-content: space-between;
+  align-items: flex-start;
+  gap: 0.75rem;
+}
+
+.challenge-header h3 {
+  margin: 0;
+  font-size: 1.2rem;
+}
+
+.challenge-header > div {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 0.4rem;
+  justify-content: flex-end;
+}
+
+.challenge-card p {
+  margin: 0;
+  color: var(--text-soft);
+  font-size: 0.92rem;
+  line-height: 1.55;
+}
+
+.challenge-meta {
+  display: flex;
+  flex-direction: column;
+  gap: 0.4rem;
+}
+
+.challenge-meta span {
+  display: inline-flex;
+  align-items: center;
+  gap: 0.4rem;
+  font-size: 0.88rem;
+  font-weight: 600;
+  color: var(--text-soft);
+}
+
+.challenge-actions {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 0.5rem;
+  margin-top: auto;
+  padding-top: 0.5rem;
+}
+
+/* ----- Classement ----- */
+.leaderboard-card {
+  padding: 1.75rem;
+  margin-bottom: 1.5rem;
+}
+
+.leaderboard-header {
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+  margin-bottom: 1.25rem;
+}
+
+.leaderboard-header h2 {
+  margin: 0;
+}
+
+.leaderboard-row {
+  display: grid;
+  grid-template-columns: 2.5rem 1fr auto;
+  align-items: center;
+  gap: 1rem;
+  padding: 0.85rem 1rem;
+  border-radius: var(--r-md);
+  background: var(--surface-muted);
+  margin-bottom: 0.5rem;
+}
+
+.leaderboard-row .rank {
+  display: grid;
+  place-items: center;
+  width: 2.2rem;
+  height: 2.2rem;
+  border-radius: 50%;
+  background: var(--surface);
+  font-family: var(--font-display);
+  font-weight: 900;
+  font-size: 1rem;
+  color: var(--text-soft);
+}
+
+.leaderboard-row.gold,
+.leaderboard-row.silver,
+.leaderboard-row.bronze {
+  color: #fff;
+}
+
+.leaderboard-row.gold   { background: linear-gradient(135deg, #f5a524, #ffce6b); }
+.leaderboard-row.silver { background: linear-gradient(135deg, #94a3b8, #cbd5e1); }
+.leaderboard-row.bronze { background: linear-gradient(135deg, #b45309, #d98b4a); }
+
+.leaderboard-row.gold .rank,
+.leaderboard-row.silver .rank,
+.leaderboard-row.bronze .rank {
+  background: rgba(255, 255, 255, 0.85);
+  color: var(--ink-900);
+}
+
+.leaderboard-row .participant {
+  font-weight: 700;
+}
+
+.leaderboard-row .score {
+  font-family: var(--font-display);
+  font-weight: 800;
+  font-size: 1.05rem;
+}
+
+/* ----- Badges ----- */
+.badges-earned {
+  margin: 0 0 1.25rem;
+  font-size: 1rem;
+  color: var(--text-soft);
+}
+
+.badges-earned strong {
+  font-family: var(--font-display);
+  font-size: 1.2rem;
+  color: var(--brand-strong);
+}
+
+.badges-grid {
+  display: grid;
+  grid-template-columns: repeat(auto-fill, minmax(160px, 1fr));
+  gap: 1rem;
+}
+
+.badge-card {
+  padding: 1.5rem 1.25rem;
+  text-align: center;
+  opacity: 0.55;
+  filter: grayscale(100%);
+  transition: opacity var(--t-base), filter var(--t-base), transform var(--t-base);
+}
+
+.badge-card.earned {
+  opacity: 1;
+  filter: none;
+  border-color: rgba(255, 86, 48, 0.3);
+  box-shadow: 0 10px 28px rgba(255, 86, 48, 0.16);
+}
+
+.badge-icon {
+  font-size: 2.6rem;
+  line-height: 1;
+  margin-bottom: 0.6rem;
+}
+
+.badge-card h3 {
+  margin: 0 0 0.35rem;
+  font-size: 1rem;
+}
+
+.badge-card p {
+  margin: 0;
+  font-size: 0.82rem;
+  color: var(--text-soft);
+  line-height: 1.45;
+}
+
+.earned-label {
+  display: inline-block;
+  margin-top: 0.75rem;
+  padding: 0.25rem 0.7rem;
+  border-radius: var(--r-pill);
+  background: var(--success-soft);
+  color: var(--success);
+  font-size: 0.75rem;
+  font-weight: 800;
+  text-transform: uppercase;
+  letter-spacing: 0.03em;
+}
+
+@media (max-width: 640px) {
+  .challenges-grid { grid-template-columns: 1fr; }
+}

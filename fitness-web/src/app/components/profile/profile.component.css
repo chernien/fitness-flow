@@ -1,0 +1,93 @@
+/* Styles spécifiques au profil — le reste hérite du design system global */
+
+.profile-card {
+  display: flex;
+  align-items: center;
+  gap: 1.5rem;
+  background: linear-gradient(135deg, #11161d 0%, #0c0f14 100%);
+  color: var(--text-on-dark);
+  border-radius: var(--r-xl);
+  padding: 1.75rem;
+  margin-bottom: 1.75rem;
+  box-shadow: var(--shadow-raised);
+}
+
+.profile-avatar {
+  width: 76px;
+  height: 76px;
+  border-radius: 50%;
+  background: var(--brand-gradient);
+  color: #fff;
+  font-family: var(--font-display);
+  font-size: 1.8rem;
+  font-weight: 900;
+  text-transform: uppercase;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  flex-shrink: 0;
+  box-shadow: 0 8px 20px rgba(255, 86, 48, 0.4);
+}
+
+.profile-info h2 {
+  margin: 0 0 0.25rem;
+  font-size: 1.5rem;
+  color: #fff;
+}
+
+.profile-info p {
+  margin: 0 0 0.6rem;
+  color: var(--text-on-dark-soft);
+  font-size: 0.92rem;
+}
+
+.profile-info .badge {
+  background: rgba(255, 255, 255, 0.12);
+  color: #fff;
+}
+
+.tab-danger { color: var(--danger) !important; }
+
+.danger-zone { margin-top: 1rem; }
+
+.danger-zone h2 {
+  color: var(--danger);
+  margin: 0 0 1.25rem;
+}
+
+.danger-card {
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+  gap: 1.5rem;
+  background: var(--danger-soft);
+  border: 1.5px solid rgba(240, 56, 75, 0.25);
+  border-radius: var(--r-lg);
+  padding: 1.75rem;
+}
+
+.danger-card h3 {
+  margin: 0 0 0.4rem;
+  color: var(--danger);
+}
+
+.danger-card p {
+  margin: 0;
+  color: var(--text-soft);
+  font-size: 0.9rem;
+  line-height: 1.5;
+}
+
+@media (max-width: 640px) {
+  .profile-card {
+    flex-direction: column;
+    text-align: center;
+  }
+
+  .danger-card {
+    flex-direction: column;
+    text-align: center;
+  }
+
+  .danger-card .btn { width: 100%; }
+}

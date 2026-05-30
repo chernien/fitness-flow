@@ -1,0 +1,38 @@
+<div class="auth-page">
+  <div class="auth-panel">
+    <div class="auth-copy">
+      <span class="eyebrow">Entraînement connecté</span>
+      <h1>Connectez-vous à votre espace fitness</h1>
+      <p>Suivez vos performances, votre nutrition, votre récupération et vos rapports depuis un seul tableau de bord.</p>
+    </div>
+
+    <div class="auth-card login-card">
+      <h2>Bon retour !</h2>
+
+      <div *ngIf="error" class="alert alert-error">
+        {{ error }}
+      </div>
+
+      <form (ngSubmit)="login()">
+        <div class="form-group">
+          <label for="email">E-mail</label>
+          <input type="email" id="email" [(ngModel)]="email" name="email" placeholder="utilisateur@exemple.com" required>
+        </div>
+
+        <div class="form-group">
+          <label for="password">Mot de passe</label>
+          <input type="password" id="password" [(ngModel)]="password" name="password" placeholder="MotDePasse123!" required>
+        </div>
+
+        <button type="submit" [disabled]="loading" class="btn btn-primary">
+          {{ loading ? 'Connexion en cours...' : 'Se connecter' }}
+        </button>
+      </form>
+
+      <p class="text-center">
+        Pas encore de compte ?
+        <a routerLink="/register">Créer un compte</a>
+      </p>
+    </div>
+  </div>
+</div>

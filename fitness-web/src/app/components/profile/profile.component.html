@@ -1,0 +1,112 @@
+<div class="page-container">
+  <h1>Mon profil</h1>
+  <div *ngIf="error" class="alert alert-error">{{ error }}</div>
+
+  <div *ngIf="loading" class="spinner">Chargement du profil...</div>
+
+  <div *ngIf="!loading">
+    <!-- CARTE UTILISATEUR -->
+    <div *ngIf="user" class="profile-card">
+      <div class="profile-avatar">{{ user.firstName.charAt(0) }}{{ user.lastName.charAt(0) }}</div>
+      <div class="profile-info">
+        <h2>{{ user.firstName }} {{ user.lastName }}</h2>
+        <p>{{ user.email }}</p>
+        <span class="badge">{{ user.role }}</span>
+      </div>
+    </div>
+
+    <!-- ONGLETS -->
+    <div class="tabs">
+      <button [class.active]="activeTab === 'profile'" (click)="activeTab = 'profile'" class="tab-btn">Modifier le profil</button>
+      <button [class.active]="activeTab === 'password'" (click)="activeTab = 'password'" class="tab-btn">Changer le mot de passe</button>
+      <button [class.active]="activeTab === 'danger'" (click)="activeTab = 'danger'" class="tab-btn tab-danger">Zone de danger</button>
+    </div>
+
+    <!-- MODIFIER LE PROFIL -->
+    <div *ngIf="activeTab === 'profile'" class="form-card">
+      <h2>Modifier le profil</h2>
+      <form (ngSubmit)="updateProfile()">
+        <div class="form-row">
+          <div class="form-group">
+            <label>Prénom *</label>
+            <input [(ngModel)]="profileForm.firstName" name="firstName" required>
+          </div>
+          <div class="form-group">
+            <label>Nom *</label>
+            <input [(ngModel)]="profileForm.lastName" name="lastName" required>
+          </div>
+        </div>
+        <div class="form-row">
+          <div class="form-group">
+            <label>Genre</label>
+            <select [(ngModel)]="profileForm.gender" name="gender">
+              <option *ngFor="let g of genders" [value]="g">{{ g }}</option>
+            </select>
+          </div>
+          <div class="form-group">
+            <label>Date de naissance</label>
+            <input type="date" [(ngModel)]="profileForm.dateOfBirth" name="dateOfBirth">
+          </div>
+        </div>
+        <div class="form-row">
+          <div class="form-group">
+            <label>Taille (cm)</label>
+            <input type="number" [(ngModel)]="profileForm.height" name="height" min="0" step="0.1">
+          </div>
+          <div class="form-group">
+            <label>Poids (kg)</label>
+            <input type="number" [(ngModel)]="profileForm.weight" name="weight" min="0" step="0.1">
+          </div>
+        </div>
+        <div class="form-group">
+          <label>URL de la photo de profil</label>
+          <input [(ngModel)]="profileForm.profilePicture" name="profilePicture" placeholder="https://...">
+        </div>
+        <div class="form-actions">
+          <button type="submit" class="btn btn-primary">Enregistrer les modifications</button>
+        </div>
+      </form>
+    </div>
+
+    <!-- CHANGER LE MOT DE PASSE -->
+    <div *ngIf="activeTab === 'password'" class="form-card">
+      <h2>Changer le mot de passe</h2>
+      <form (ngSubmit)="changePassword()">
+        <div class="form-group">
+          <label>Mot de passe actuel *</label>
+          <input type="password" [(ngModel)]="passwordForm.currentPassword" name="currentPassword"
+            placeholder="Votre mot de passe actuel" required>
+        </div>
+        <div class="form-group">
+          <label>Nouveau mot de passe *</label>
+          <input type="password" [(ngModel)]="passwordForm.newPassword" name="newPassword"
+            placeholder="Min. 8 caractères" required>
+        </div>
+        <div class="form-group">
+          <label>Confirmer le nouveau mot de passe *</label>
+          <input type="password" [(ngModel)]="confirmPassword" name="confirmPassword"
+            placeholder="Répétez le nouveau mot de passe" required>
+        </div>
+        <div *ngIf="passwordForm.newPassword && confirmPassword && passwordForm.newPassword !== confirmPassword"
+          class="alert alert-warning">
+          Les mots de passe ne correspondent pas.
+        </div>
+        <div class="form-actions">
+          <button type="submit" class="btn btn-primary">Mettre à jour le mot de passe</button>
+        </div>
+      </form>
+    </div>
+
+    <!-- ZONE DE DANGER -->
+    <div *ngIf="activeTab === 'danger'" class="danger-zone">
+      <h2>Zone de danger</h2>
+      <div class="danger-card">
+        <div class="danger-info">
+          <h3>Supprimer le compte</h3>
+          <p>Suppression définitive de votre compte et de toutes les données associées. Cette action est irréversible.</p>
+        </div>
+        <button (click)="deleteAccount()" class="btn btn-danger">Supprimer mon compte</button>
+      </div>
+    </div>
+  </div>
+</div>
